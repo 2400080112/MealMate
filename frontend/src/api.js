@@ -73,4 +73,4 @@ export function prettyDate(date) {
   return date.getDate() + ' ' + MONTHS[date.getMonth()]
 }
 
-export const IMG_FALLBACK = '/static/images/fallback.svg'
+export const IMG_FALLBACK = '/images/fallback.svg'

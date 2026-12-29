@@ -8,13 +8,13 @@ Everything you need for the academic presentation and the report. Read this befo
 ## 1. Abstract
 
 MealMate is a full-stack web application that brings recipe discovery, weekly meal planning and
-grocery shopping into one place. Built with a Python Flask REST API and SQLAlchemy on MySQL, and a React 18 + Vite
-single-page frontend, it lets a user register,
+grocery shopping into one place. Built with a Java Spring Boot REST API (Spring Data JPA / Hibernate) on MySQL, and a React 18 +
+Vite single-page frontend, it lets a user register,
 search and filter a catalogue of 28 recipes, read complete recipes with ingredients and
 step-by-step instructions, save favourites, plan breakfast, lunch, dinner and snacks for all seven
 days of the week, and then generate a combined grocery shopping list from that plan. Every record
 belongs to the logged-in user, passwords are stored as hashes, and the whole application runs
-locally with a single command — `python app.py`.
+locally with two commands — `mvn spring-boot:run` for the API and `npm run dev` for the UI.
 
 ---
 
@@ -50,7 +50,7 @@ shopping list.
 
 | | Existing system (recipe websites / apps) | Proposed system (MealMate) |
 |---|---|---|
-| Data | Static pages, no user data | MySQL database with 5 related tables (SQLAlchemy ORM) |
+| Data | Static pages, no user data | MySQL database with 5 related tables (JPA / Hibernate) |
 | Search | Keyword search only | Name / ingredient / cuisine search + 6 filters |
 | Personalisation | None | Per-user favourites, meal plans, shopping list |
 | Weekly planning | Not available | 7 days × Breakfast / Lunch / Dinner / Snacks |
@@ -97,7 +97,7 @@ needed:
 - Real database with relationships and constraints — data survives restarts.
 - Private per-user data; passwords are hashed, never stored in plain text.
 - Combined shopping list saves money and avoids duplicate purchases.
-- Modern stack: Flask REST API + React (Vite) SPA + MySQL — the same shape as a real product.
+- Modern stack: Java Spring Boot REST API + React (Vite) SPA + MySQL — the same shape as a real product.
 - Responsive Bootstrap 5 UI that works on desktop, tablet and mobile.
 - Clean structure (models / routes / templates / static) that is easy to extend.
 - 33 automated tests plus a browser walkthrough give confidence in the features.
@@ -124,7 +124,7 @@ needed:
 - Unit conversion (cups ↔ ml, g ↔ kg) so more quantities combine.
 - Meal plan templates ("copy last week") and nutrition totals per day.
 - Export the shopping list as PDF / share on WhatsApp.
-- Deploy on Render or PythonAnywhere with PostgreSQL.
+- Deploy the jar on Render / Railway with a managed MySQL.
 - Progressive Web App version with offline recipe browsing.
 
 ---
@@ -133,7 +133,7 @@ needed:
 
 MealMate meets its objective: a beginner-friendly, genuinely functional full-stack application
 that connects recipe discovery, weekly meal planning and grocery shopping in one database-backed
-system. Every page talks to the Flask REST API, every feature is stored in MySQL per user, and
+system. Every page talks to the Spring Boot REST API, every feature is stored in MySQL per user, and
 the whole project is covered by automated tests and documented for demonstration. The design is
 simple enough to explain in a viva and structured enough to be extended with features like
 ratings, unit conversion or deployment.
@@ -143,19 +143,21 @@ ratings, unit conversion or deployment.
 ## 10. Frequently asked viva questions
 
 **1. What is the architecture of your project?**
-A three-tier architecture: the browser (HTML + Bootstrap + JavaScript with Fetch API), the Flask
-backend (REST API blueprints), and MySQL through SQLAlchemy ORM. The React app in the browser
+A three-tier architecture: the browser (React + Bootstrap + Fetch API), the Java Spring Boot
+backend (@RestController classes + service layer), and MySQL through Spring Data JPA / Hibernate. The React app in the browser
 never touches the database directly — it only calls the API.
 
-**2. Why did you choose Flask over Django?**
-Flask is lightweight and gives only what is needed: routing, blueprints and extensions. For a
-single-developer project of this size it is faster to learn, easier to explain and has less
-boilerplate than Django.
+**2. Why Spring Boot and not plain Servlets/JSP?**
+Spring Boot removes the boilerplate: one dependency (spring-boot-starter-web) gives an embedded
+Tomcat server, JSON conversion with Jackson and dependency injection; spring-boot-starter-data-jpa
+gives repositories without writing SQL. The project stays small but follows the structure of a
+real Java enterprise application (controller → service → repository → entity).
 
 **3. How does authentication work?**
-On login, the user's id is stored in a Flask session (a signed cookie). The `login_required`
-decorator checks it on every protected route and returns 401 for APIs or redirects to `/login`
-for pages. Passwords are hashed with `werkzeug.security.generate_password_hash`.
+On login the user id is stored in the server-side `HttpSession` (the browser keeps only the
+JSESSIONID cookie). Every protected controller method calls `auth.require(session)`, which reads
+the id and throws a 401 JSON error when nobody is signed in. Passwords are hashed with BCrypt
+(`spring-security-crypto`).
 
 **4. How do you stop one user from seeing another user's data?**
 Every user-owned query filters by `user_id` from the session, for example
@@ -169,7 +171,7 @@ With unique constraints in the database — `UNIQUE(user_id, recipe_id)` on `fav
 returns HTTP 409 with a readable message.
 
 **6. How does the search work? Is it safe from SQL injection?**
-The search uses SQLAlchemy's `ilike` with a bound parameter on title, description, cuisine and the
+The search builds a JPA `Specification` (Criteria API) with `lower(...) like :param` bound parameters on title, description, cuisine and the
 ingredients JSON text, so user input is never concatenated into SQL. It is case-insensitive and
 works for ingredients like "toor dal".
 
@@ -193,7 +195,7 @@ errors; each page script (`recipes.js`, `planner.js`, `shopping.js`, `dashboard.
 the part of the page that changed and shows a Bootstrap toast for success or failure.
 
 **11. How did you test the project?**
-47 automated `unittest` tests against a temporary database (authentication, filters, favourites,
+47 automated JUnit 5 + MockMvc tests against an in-memory H2 database (authentication, filters, favourites,
 planner CRUD, shopping generation, dashboard, user isolation, page protection) plus a manual
 browser walkthrough of all 9 pages at desktop and mobile sizes, checking the console for errors.
 

@@ -1,15 +1,5 @@
-# Python
-__pycache__/
-*.py[cod]
-venv/
-.venv/
-env/
-
-# Secrets
-.env
-
-# Database (MySQL now; the SQLite file is only used by the tests)
-instance/*.db
+# Java / Maven
+target/
 
 # Node / React
 node_modules/
@@ -21,8 +11,3 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
-
-# Test / coverage
-.pytest_cache/
-.coverage
-htmlcov/

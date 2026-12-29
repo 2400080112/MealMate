@@ -95,7 +95,7 @@ export default function Home() {
 
             <div className="col-lg-6">
               <div className="mm-hero-art">
-                <img src="/static/images/masala-dosa.svg" alt="Masala Dosa illustration" />
+                <img src="/images/masala-dosa.svg" alt="Masala Dosa illustration" />
                 <div className="mm-hero-float mm-float-1">
                   <i className="bi bi-clock-history"></i> 40 min meals
                 </div>

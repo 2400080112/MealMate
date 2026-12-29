@@ -6,9 +6,9 @@ Short, confident answers for the most likely questions. Read this once before th
 
 ## 1. Project in one minute
 
-> "MealMate is a full-stack recipe discovery and meal planning web app. The frontend is HTML,
-> CSS and JavaScript with Bootstrap 5. The backend is Flask with a REST API. Data is stored in
-> MySQL through SQLAlchemy, with a React (Vite) single-page frontend. A user registers, browses and filters 28 recipes, saves favourites,
+> "MealMate is a full-stack recipe discovery and meal planning web app. The backend is a Java
+> Spring Boot REST API with Spring Data JPA on MySQL; the frontend is a React (Vite) single-page
+> app. A user registers, browses and filters 28 recipes, saves favourites,
 > plans meals for all seven days across breakfast, lunch, dinner and snacks, and then generates a
 > combined grocery shopping list from that plan. Every user has their own data because every
 > table is linked to the logged-in user's id."
@@ -18,11 +18,13 @@ Short, confident answers for the most likely questions. Read this once before th
 ## 2. Architecture (say it in this order)
 
 1. **Browser** – a React 18 SPA (Vite) renders the pages; its components call the JSON endpoints with the Fetch API.
-2. **Flask** – `app.py` creates the app, registers six blueprints (`auth`, `recipes`, `favorites`,
-   `planner`, `shopping`, `dashboard`) and the page routes.
-3. **Models** – SQLAlchemy classes in `models/` map to five tables.
-4. **MySQL** – database `mealmate`; tables are created by `db.create_all()` at startup (PyMySQL driver).
-5. **Seed data** – `seed_data.py` inserts 28 recipes only when the table is empty.
+2. **Spring Boot** – `MealMateApplication` starts the app; `@RestController` classes in `web/`
+   (Auth, Recipe, Favorite, MealPlan, Shopping, Dashboard, Smart) expose the REST API, and
+   `service/` classes hold the business logic.
+3. **Entities + repositories** – JPA entities in `model/` map to five tables; Spring Data
+   interfaces in `repo/` give CRUD + query methods.
+4. **MySQL** – database `mealmate`; Hibernate (`ddl-auto=update`) creates the tables at startup.
+5. **Seed data** – `DataSeeder` inserts 28 recipes from `seed/resources/recipes.json` only when the table is empty.
 
 Diagram: `docs/architecture.svg`.
 
@@ -31,7 +33,7 @@ Diagram: `docs/architecture.svg`.
 ## 3. Likely questions and answers
 
 **Q: How is authentication done?**
-Flask sessions. On login the user id (and username) is stored in `session`, which is a signed
+HttpSession. On login the user id (and username) is stored in the server-side session, which the
 cookie. `login_required` (in `routes/helpers.py`) checks `session.get("user_id")`, loads the user
 and returns `401` JSON for APIs if the user is missing. Passwords are hashed with
 `werkzeug.security.generate_password_hash` – the plain password is never stored.
@@ -75,21 +77,21 @@ Nothing is lost – the data is in the MySQL database `mealmate`. Seeding checks
 
 **Q: Why MySQL?**
 It is a proper relational database server (the one used in the college lab), so the project matches
-real-world deployments. SQLAlchemy keeps the code database-independent: only the connection URL in
-`.env` changes if you move to PostgreSQL.
+real-world deployments. JPA/Hibernate keeps the code database-independent: only the JDBC URL in
+`application.properties` changes if you move to PostgreSQL.
 
 **Q: What validation and error handling do you have?**
 - Registration: username ≥ 3 chars, email regex, password ≥ 6 chars → 400 with per-field errors.
 - Meal plan: date must be `YYYY-MM-DD`, meal type must be Breakfast/Lunch/Dinner/Snacks → 400.
 - Ownership: 404 for other users' rows; 401 for missing login; 409 for conflicts; 404 for unknown recipe.
-- `app.py` has JSON error handlers for 404, 405 and 500.
+- `ApiExceptionHandler` (`@RestControllerAdvice`) turns every error into JSON for 400, 401, 404, 405 and 500.
 
 **Q: What is the most innovative part of your project?**
 The "Smart Kitchen" features: a pantry matcher that ranks recipes by ingredient overlap
 (`POST /api/pantry/match`), an auto-planner that fills the whole week with diet/time constraints
 and no repeats (`POST /api/smart-plan`), weekly nutrition sums parsed from each recipe
 (`GET /api/nutrition/week`) and a "you may also like" similarity score
-(`GET /api/recipes/{id}/similar`). All of them are plain Python algorithms on the project's own
+(`GET /api/recipes/{id}/similar`). All of them are plain Java algorithms on the project's own
 data — no external AI service needed.
 
 **Q: How does the auto-planner work?**
@@ -121,4 +123,4 @@ add recipes, password reset by email, and a PostgreSQL deployment.
 8. **Shopping list** – press "Generate from meal plan", show combined ingredients, tick one item.
 9. **Dashboard** – counts updated, upcoming meals, shopping summary.
 10. **Logout** and try `/dashboard` – redirected to login (protection works).
-11. Run `python -m unittest discover -s tests -v` – 47 tests pass.
+11. Run `mvn test` – 47 tests pass.

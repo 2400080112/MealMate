@@ -1,10 +1,10 @@
 # MealMate – API Documentation
 
-Base URL (local): `http://127.0.0.1:5000`
+Base URL (local): `http://127.0.0.1:8080`
 
 - All endpoints send and receive **JSON**.
-- Authentication uses a **Flask session cookie**. After `POST /api/login` the browser stores the
-  cookie automatically; every later request from the same browser is authenticated.
+- Authentication uses a **server-side HttpSession** (the browser stores the `JSESSIONID` cookie).
+  After `POST /api/login` every later request from the same browser is authenticated.
 - Protected endpoints answer `401 {"error": "Authentication required. Please log in."}` when there
   is no session.
 
@@ -240,8 +240,8 @@ The list of the logged-in user only — other users' items are never touched.
 
 ## 7. Frontend routes (React Router, not API)
 
-The UI is a Vite + React single-page app in `frontend/`. Flask serves the built files at `/`
-(after `npm run build`) and Vite serves them on port 5173 during development (proxy `/api` → 5000).
+The UI is a Vite + React single-page app in `frontend/`. Spring Boot serves the built files at `/`
+(after `npm run build`) and Vite serves them on port 5173 during development (proxy `/api` → 8080).
 The routes below live in the browser, so they all return the same `index.html`:
 
 | Route | Page component | Access |

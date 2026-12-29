@@ -1,0 +1,2087 @@
+[
+ {
+  "title": "Masala Dosa",
+  "description": "Crisp golden rice crepe wrapped around a soft, spiced potato filling. The classic South Indian breakfast served with coconut chutney.",
+  "imageUrl": "/images/masala-dosa.svg",
+  "cuisine": "South Indian",
+  "category": "Breakfast",
+  "diet": "Vegetarian",
+  "preparationTime": 20,
+  "cookingTime": 20,
+  "difficulty": "Medium",
+  "servings": 2,
+  "rating": 4.6,
+  "ingredients": [
+   {
+    "name": "Dosa batter",
+    "amount": 2,
+    "unit": "cups"
+   },
+   {
+    "name": "Potato",
+    "amount": 3,
+    "unit": "medium"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Green chilli",
+    "amount": 2,
+    "unit": "pieces"
+   },
+   {
+    "name": "Mustard seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Turmeric powder",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 10,
+    "unit": "leaves"
+   },
+   {
+    "name": "Oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Boil the potatoes until soft, peel them and mash them coarsely.",
+   "Heat oil in a pan, crackle the mustard seeds, then add curry leaves, sliced onion and green chilli. Fry until the onion turns golden.",
+   "Add turmeric and salt, mix in the mashed potatoes and cook for 2 minutes. Keep the filling aside.",
+   "Heat a flat tawa, spread a ladle of dosa batter in a thin circle and drizzle a little oil around the edges.",
+   "Cook until the base is golden and crisp, place the potato filling in the centre and fold the dosa. Serve hot with chutney."
+  ],
+  "nutritionalInformation": {
+   "calories": "320 kcal",
+   "protein": "8 g",
+   "carbs": "48 g",
+   "fat": "10 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Idli with Sambar",
+  "description": "Steamed rice cakes served with a warm lentil and vegetable sambar. Light, healthy and naturally gluten free.",
+  "imageUrl": "/images/idli-with-sambar.svg",
+  "cuisine": "South Indian",
+  "category": "Breakfast",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 25,
+  "difficulty": "Easy",
+  "servings": 4,
+  "rating": 4.5,
+  "ingredients": [
+   {
+    "name": "Idli batter",
+    "amount": 3,
+    "unit": "cups"
+   },
+   {
+    "name": "Toor dal",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Sambar powder",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Tomato",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Drumstick",
+    "amount": 1,
+    "unit": "piece"
+   },
+   {
+    "name": "Tamarind paste",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Pressure cook the toor dal with turmeric and 2 cups of water until soft.",
+   "Boil the drumstick, onion and tomato with tamarind paste and 1 cup of water for 5 minutes.",
+   "Add the cooked dal, sambar powder and salt. Simmer for 8 to 10 minutes, then finish with a spoon of hot oil.",
+   "Pour the batter into greased idli plates and steam for 10 to 12 minutes.",
+   "Serve the hot idlis with sambar and coconut chutney."
+  ],
+  "nutritionalInformation": {
+   "calories": "210 kcal",
+   "protein": "9 g",
+   "carbs": "38 g",
+   "fat": "3 g",
+   "fiber": "5 g"
+  }
+ },
+ {
+  "title": "Rava Upma",
+  "description": "Fluffy semolina cooked with mustard seeds, curry leaves and cashews. A quick 25-minute breakfast.",
+  "imageUrl": "/images/rava-upma.svg",
+  "cuisine": "South Indian",
+  "category": "Breakfast",
+  "diet": "Vegetarian",
+  "preparationTime": 10,
+  "cookingTime": 15,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.2,
+  "ingredients": [
+   {
+    "name": "Rava (semolina)",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Water",
+    "amount": 2.5,
+    "unit": "cups"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Green chilli",
+    "amount": 2,
+    "unit": "pieces"
+   },
+   {
+    "name": "Mustard seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Urad dal",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 8,
+    "unit": "leaves"
+   },
+   {
+    "name": "Ghee",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Cashews",
+    "amount": 10,
+    "unit": "pieces"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Dry roast the rava on medium heat until it smells nutty, then set it aside.",
+   "Heat ghee in a kadai and fry the cashews, mustard seeds, urad dal, curry leaves, green chilli and onion.",
+   "Add 2.5 cups of water and salt, and bring it to a boil.",
+   "Slowly pour in the roasted rava while stirring so that no lumps form.",
+   "Cover and cook for 3 minutes, fluff with a fork and serve hot."
+  ],
+  "nutritionalInformation": {
+   "calories": "280 kcal",
+   "protein": "6 g",
+   "carbs": "45 g",
+   "fat": "9 g",
+   "fiber": "3 g"
+  }
+ },
+ {
+  "title": "Medu Vada",
+  "description": "Crispy savoury lentil doughnuts with a soft centre, served with coconut chutney and sambar.",
+  "imageUrl": "/images/medu-vada.svg",
+  "cuisine": "South Indian",
+  "category": "Snacks",
+  "diet": "Vegetarian",
+  "preparationTime": 20,
+  "cookingTime": 15,
+  "difficulty": "Medium",
+  "servings": 4,
+  "rating": 4.4,
+  "ingredients": [
+   {
+    "name": "Urad dal",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Green chilli",
+    "amount": 2,
+    "unit": "pieces"
+   },
+   {
+    "name": "Ginger",
+    "amount": 1,
+    "unit": "inch"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 10,
+    "unit": "leaves"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Rice flour",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 500,
+    "unit": "ml"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Soak the urad dal for 4 hours, drain it and grind it into a thick, smooth batter with very little water.",
+   "Mix in chopped green chilli, ginger, curry leaves, onion, rice flour and salt.",
+   "Wet your hands, take a small ball of batter, flatten it and make a hole in the centre.",
+   "Slide the vada into hot oil and fry on medium heat until both sides turn golden brown.",
+   "Drain on kitchen paper and serve hot with chutney."
+  ],
+  "nutritionalInformation": {
+   "calories": "190 kcal",
+   "protein": "8 g",
+   "carbs": "22 g",
+   "fat": "8 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Ven Pongal",
+  "description": "Creamy rice and moong dal cooked with ghee, pepper and cumin. Comfort food for a cold morning.",
+  "imageUrl": "/images/ven-pongal.svg",
+  "cuisine": "South Indian",
+  "category": "Breakfast",
+  "diet": "Vegetarian",
+  "preparationTime": 10,
+  "cookingTime": 25,
+  "difficulty": "Easy",
+  "servings": 3,
+  "rating": 4.3,
+  "ingredients": [
+   {
+    "name": "Raw rice",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Moong dal",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Ghee",
+    "amount": 3,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Black pepper",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Cumin seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Ginger",
+    "amount": 1,
+    "unit": "inch"
+   },
+   {
+    "name": "Cashews",
+    "amount": 10,
+    "unit": "pieces"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 8,
+    "unit": "leaves"
+   },
+   {
+    "name": "Water",
+    "amount": 4,
+    "unit": "cups"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Dry roast the moong dal until it turns light golden.",
+   "Wash the rice and dal, then pressure cook them with 4 cups of water and salt for 3 to 4 whistles.",
+   "Heat ghee in a small pan and fry the cashews, pepper, cumin seeds, ginger and curry leaves.",
+   "Pour the tempering over the cooked rice and dal and mix well.",
+   "Serve hot with coconut chutney."
+  ],
+  "nutritionalInformation": {
+   "calories": "350 kcal",
+   "protein": "10 g",
+   "carbs": "52 g",
+   "fat": "12 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Sambar Rice",
+  "description": "One-pot rice cooked with lentils, vegetables and sambar powder. A complete South Indian lunch.",
+  "imageUrl": "/images/sambar-rice.svg",
+  "cuisine": "South Indian",
+  "category": "Lunch",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 30,
+  "difficulty": "Easy",
+  "servings": 3,
+  "rating": 4.2,
+  "ingredients": [
+   {
+    "name": "Rice",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Toor dal",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Sambar powder",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Mixed vegetables",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Tamarind paste",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Ghee",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Mustard seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 8,
+    "unit": "leaves"
+   },
+   {
+    "name": "Water",
+    "amount": 3,
+    "unit": "cups"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Cook the rice and toor dal together with 3 cups of water and salt until soft.",
+   "Boil the mixed vegetables with tamarind paste and 1 cup of water until tender.",
+   "Add sambar powder and the cooked vegetables to the rice and dal, then simmer for 5 minutes.",
+   "Heat ghee, crackle the mustard seeds and add curry leaves. Pour this tempering on top.",
+   "Mix well and serve with papad and pickle."
+  ],
+  "nutritionalInformation": {
+   "calories": "390 kcal",
+   "protein": "12 g",
+   "carbs": "68 g",
+   "fat": "8 g",
+   "fiber": "6 g"
+  }
+ },
+ {
+  "title": "Chettinad Chicken Curry",
+  "description": "A fiery Tamil chicken curry made with freshly roasted spices and coconut milk. Best with idli, dosa or rice.",
+  "imageUrl": "/images/chettinad-chicken-curry.svg",
+  "cuisine": "South Indian",
+  "category": "Dinner",
+  "diet": "Non-Vegetarian",
+  "preparationTime": 20,
+  "cookingTime": 35,
+  "difficulty": "Medium",
+  "servings": 4,
+  "rating": 4.7,
+  "ingredients": [
+   {
+    "name": "Chicken",
+    "amount": 500,
+    "unit": "g"
+   },
+   {
+    "name": "Onion",
+    "amount": 2,
+    "unit": "medium"
+   },
+   {
+    "name": "Tomato",
+    "amount": 2,
+    "unit": "medium"
+   },
+   {
+    "name": "Ginger garlic paste",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Chettinad masala",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Coconut milk",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 10,
+    "unit": "leaves"
+   },
+   {
+    "name": "Oil",
+    "amount": 3,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Heat oil in a heavy pan and fry the curry leaves and sliced onions until golden.",
+   "Add the ginger garlic paste and cook for a minute until the raw smell goes away.",
+   "Add the chopped tomatoes and Chettinad masala, and cook until the oil separates.",
+   "Add the chicken pieces, salt and 1 cup of water. Cover and cook for 20 minutes on low heat.",
+   "Stir in the coconut milk and simmer for 5 more minutes. Serve hot with rice."
+  ],
+  "nutritionalInformation": {
+   "calories": "420 kcal",
+   "protein": "32 g",
+   "carbs": "12 g",
+   "fat": "26 g",
+   "fiber": "3 g"
+  }
+ },
+ {
+  "title": "Kerala Fish Curry",
+  "description": "Tangy fish curry simmered in coconut milk with kudampuli and curry leaves. A coastal Kerala classic.",
+  "imageUrl": "/images/kerala-fish-curry.svg",
+  "cuisine": "South Indian",
+  "category": "Dinner",
+  "diet": "Non-Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 25,
+  "difficulty": "Medium",
+  "servings": 4,
+  "rating": 4.5,
+  "ingredients": [
+   {
+    "name": "Fish",
+    "amount": 500,
+    "unit": "g"
+   },
+   {
+    "name": "Coconut milk",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Kudampuli (tamarind)",
+    "amount": 2,
+    "unit": "pieces"
+   },
+   {
+    "name": "Ginger",
+    "amount": 1,
+    "unit": "inch"
+   },
+   {
+    "name": "Green chilli",
+    "amount": 3,
+    "unit": "pieces"
+   },
+   {
+    "name": "Shallots",
+    "amount": 8,
+    "unit": "pieces"
+   },
+   {
+    "name": "Turmeric powder",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 10,
+    "unit": "leaves"
+   },
+   {
+    "name": "Coconut oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Soak the kudampuli in half a cup of warm water for 10 minutes.",
+   "Heat coconut oil in a clay pot and saute the shallots, ginger, green chilli and curry leaves.",
+   "Add turmeric, the kudampuli water and 1 cup of water, and bring it to a boil.",
+   "Slide in the fish pieces and salt, cover and cook on low heat for 10 minutes.",
+   "Add the coconut milk and heat gently for 3 minutes without boiling. Serve with rice."
+  ],
+  "nutritionalInformation": {
+   "calories": "310 kcal",
+   "protein": "28 g",
+   "carbs": "8 g",
+   "fat": "18 g",
+   "fiber": "2 g"
+  }
+ },
+ {
+  "title": "Hyderabadi Chicken Biryani",
+  "description": "Fragrant basmati rice layered with marinated chicken, mint and saffron. A showstopper for weekend dinners.",
+  "imageUrl": "/images/hyderabadi-chicken-biryani.svg",
+  "cuisine": "South Indian",
+  "category": "Lunch",
+  "diet": "Non-Vegetarian",
+  "preparationTime": 30,
+  "cookingTime": 45,
+  "difficulty": "Hard",
+  "servings": 4,
+  "rating": 4.8,
+  "ingredients": [
+   {
+    "name": "Basmati rice",
+    "amount": 2,
+    "unit": "cups"
+   },
+   {
+    "name": "Chicken",
+    "amount": 500,
+    "unit": "g"
+   },
+   {
+    "name": "Curd",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Onion",
+    "amount": 2,
+    "unit": "large"
+   },
+   {
+    "name": "Mint leaves",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Coriander leaves",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Biryani masala",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Ghee",
+    "amount": 3,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Saffron",
+    "amount": 1,
+    "unit": "pinch"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Marinate the chicken with curd, biryani masala, salt, half the mint and coriander for at least 30 minutes.",
+   "Fry the sliced onions in ghee until golden brown and keep half of them aside for layering.",
+   "Boil the basmati rice with salt until it is 70 percent cooked, then drain it.",
+   "In a heavy pot, spread the marinated chicken, layer the rice on top and add fried onion, mint, coriander, saffron milk and ghee.",
+   "Cover with a tight lid and cook on low heat (dum) for 25 minutes. Rest for 10 minutes before serving."
+  ],
+  "nutritionalInformation": {
+   "calories": "560 kcal",
+   "protein": "34 g",
+   "carbs": "72 g",
+   "fat": "16 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Vegetable Pulao",
+  "description": "Lightly spiced rice cooked with seasonal vegetables and whole spices. Ready in 40 minutes.",
+  "imageUrl": "/images/vegetable-pulao.svg",
+  "cuisine": "North Indian",
+  "category": "Lunch",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 25,
+  "difficulty": "Easy",
+  "servings": 4,
+  "rating": 4.3,
+  "ingredients": [
+   {
+    "name": "Basmati rice",
+    "amount": 1.5,
+    "unit": "cups"
+   },
+   {
+    "name": "Mixed vegetables",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Bay leaf",
+    "amount": 1,
+    "unit": "piece"
+   },
+   {
+    "name": "Cloves",
+    "amount": 3,
+    "unit": "pieces"
+   },
+   {
+    "name": "Cinnamon",
+    "amount": 1,
+    "unit": "inch"
+   },
+   {
+    "name": "Cumin seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Ghee",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Water",
+    "amount": 3,
+    "unit": "cups"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Rinse the basmati rice and soak it for 15 minutes.",
+   "Heat ghee in a pressure cooker and fry the bay leaf, cloves, cinnamon and cumin seeds.",
+   "Add the sliced onion and saute until it turns soft and pink.",
+   "Add the vegetables, drained rice, 3 cups of water and salt.",
+   "Pressure cook for 2 whistles, let the steam release on its own and fluff with a fork."
+  ],
+  "nutritionalInformation": {
+   "calories": "360 kcal",
+   "protein": "8 g",
+   "carbs": "64 g",
+   "fat": "8 g",
+   "fiber": "5 g"
+  }
+ },
+ {
+  "title": "Butter Chicken",
+  "description": "Tender chicken in a smooth, buttery tomato gravy finished with cream and kasuri methi.",
+  "imageUrl": "/images/butter-chicken.svg",
+  "cuisine": "North Indian",
+  "category": "Dinner",
+  "diet": "Non-Vegetarian",
+  "preparationTime": 20,
+  "cookingTime": 30,
+  "difficulty": "Medium",
+  "servings": 4,
+  "rating": 4.7,
+  "ingredients": [
+   {
+    "name": "Chicken",
+    "amount": 500,
+    "unit": "g"
+   },
+   {
+    "name": "Curd",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Tomato puree",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Butter",
+    "amount": 50,
+    "unit": "g"
+   },
+   {
+    "name": "Cream",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Ginger garlic paste",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Garam masala",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Kasuri methi",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Red chilli powder",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Mix the chicken with curd, ginger garlic paste, red chilli powder and salt. Rest it for 20 minutes.",
+   "Grill or pan fry the chicken pieces until they are lightly charred.",
+   "Melt butter in a pan, add the tomato puree and cook for 8 to 10 minutes until it thickens.",
+   "Add the chicken, garam masala, kasuri methi and half a cup of water. Simmer for 10 minutes.",
+   "Stir in the cream, adjust salt and serve with naan or rice."
+  ],
+  "nutritionalInformation": {
+   "calories": "480 kcal",
+   "protein": "34 g",
+   "carbs": "14 g",
+   "fat": "32 g",
+   "fiber": "2 g"
+  }
+ },
+ {
+  "title": "Paneer Butter Masala",
+  "description": "Soft paneer cubes in a rich, creamy tomato-cashew gravy. A restaurant favourite at home.",
+  "imageUrl": "/images/paneer-butter-masala.svg",
+  "cuisine": "North Indian",
+  "category": "Dinner",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 25,
+  "difficulty": "Medium",
+  "servings": 4,
+  "rating": 4.6,
+  "ingredients": [
+   {
+    "name": "Paneer",
+    "amount": 250,
+    "unit": "g"
+   },
+   {
+    "name": "Tomato puree",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Butter",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Cream",
+    "amount": 0.25,
+    "unit": "cup"
+   },
+   {
+    "name": "Ginger garlic paste",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Garam masala",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Kasuri methi",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Sugar",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Heat butter in a pan and fry the finely chopped onion with ginger garlic paste until soft.",
+   "Add the tomato puree and cook on medium heat for 8 minutes until the raw taste disappears.",
+   "Add garam masala, sugar, salt and half a cup of water, and simmer for 5 minutes.",
+   "Add the paneer cubes and kasuri methi, and cook for 4 minutes.",
+   "Finish with cream, mix gently and serve hot with roti."
+  ],
+  "nutritionalInformation": {
+   "calories": "410 kcal",
+   "protein": "18 g",
+   "carbs": "16 g",
+   "fat": "30 g",
+   "fiber": "3 g"
+  }
+ },
+ {
+  "title": "Chole Bhature",
+  "description": "Spicy Punjabi chickpea curry with fluffy deep-fried bhature. A hearty weekend lunch.",
+  "imageUrl": "/images/chole-bhature.svg",
+  "cuisine": "North Indian",
+  "category": "Lunch",
+  "diet": "Vegetarian",
+  "preparationTime": 25,
+  "cookingTime": 30,
+  "difficulty": "Medium",
+  "servings": 4,
+  "rating": 4.5,
+  "ingredients": [
+   {
+    "name": "Chickpeas",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Maida (all purpose flour)",
+    "amount": 2,
+    "unit": "cups"
+   },
+   {
+    "name": "Curd",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Tomato",
+    "amount": 2,
+    "unit": "medium"
+   },
+   {
+    "name": "Chole masala",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Ginger garlic paste",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 500,
+    "unit": "ml"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Soak the chickpeas overnight and pressure cook them with salt until soft.",
+   "Knead the maida with curd, a pinch of salt and water into a soft dough. Rest it for 1 hour.",
+   "Heat oil, fry the onion with ginger garlic paste, add the tomatoes and chole masala, and cook for 6 minutes.",
+   "Add the cooked chickpeas with their water and simmer for 10 minutes. Mash a few chickpeas for thickness.",
+   "Roll the dough into circles and deep fry until the bhature puff up and turn golden. Serve hot."
+  ],
+  "nutritionalInformation": {
+   "calories": "520 kcal",
+   "protein": "16 g",
+   "carbs": "78 g",
+   "fat": "18 g",
+   "fiber": "9 g"
+  }
+ },
+ {
+  "title": "Rajma Chawal",
+  "description": "Kidney beans in a thick tomato-onion gravy served over steamed rice. North Indian comfort food.",
+  "imageUrl": "/images/rajma-chawal.svg",
+  "cuisine": "North Indian",
+  "category": "Lunch",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 35,
+  "difficulty": "Easy",
+  "servings": 4,
+  "rating": 4.4,
+  "ingredients": [
+   {
+    "name": "Kidney beans",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Rice",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Tomato",
+    "amount": 2,
+    "unit": "medium"
+   },
+   {
+    "name": "Ginger garlic paste",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Rajma masala",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Cumin seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Coriander leaves",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Soak the kidney beans overnight, then pressure cook them with salt for 4 to 5 whistles.",
+   "Heat oil, crackle the cumin seeds, add the onion and fry until golden.",
+   "Add the ginger garlic paste and chopped tomatoes, and cook until the tomatoes turn mushy.",
+   "Add the rajma masala, the cooked beans with their water and simmer for 15 minutes.",
+   "Garnish with coriander leaves and serve with steamed rice."
+  ],
+  "nutritionalInformation": {
+   "calories": "430 kcal",
+   "protein": "17 g",
+   "carbs": "74 g",
+   "fat": "8 g",
+   "fiber": "11 g"
+  }
+ },
+ {
+  "title": "Aloo Paratha",
+  "description": "Whole wheat flatbread stuffed with a spiced mashed potato filling, roasted with ghee.",
+  "imageUrl": "/images/aloo-paratha.svg",
+  "cuisine": "North Indian",
+  "category": "Breakfast",
+  "diet": "Vegetarian",
+  "preparationTime": 20,
+  "cookingTime": 15,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.4,
+  "ingredients": [
+   {
+    "name": "Wheat flour",
+    "amount": 2,
+    "unit": "cups"
+   },
+   {
+    "name": "Potato",
+    "amount": 3,
+    "unit": "medium"
+   },
+   {
+    "name": "Green chilli",
+    "amount": 1,
+    "unit": "piece"
+   },
+   {
+    "name": "Coriander leaves",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Ajwain",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Ghee",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Water",
+    "amount": 0.75,
+    "unit": "cup"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Knead the wheat flour with water, a pinch of salt and a spoon of ghee into a soft dough. Rest for 15 minutes.",
+   "Boil and mash the potatoes, then mix in chopped green chilli, coriander leaves, ajwain and salt.",
+   "Take a ball of dough, flatten it, place the filling inside and seal the edges.",
+   "Roll it gently into a paratha and roast on a hot tawa with ghee on both sides until golden spots appear.",
+   "Serve hot with curd and butter."
+  ],
+  "nutritionalInformation": {
+   "calories": "340 kcal",
+   "protein": "9 g",
+   "carbs": "56 g",
+   "fat": "9 g",
+   "fiber": "5 g"
+  }
+ },
+ {
+  "title": "Palak Paneer",
+  "description": "Paneer cubes in a smooth, iron-rich spinach gravy with gentle spices.",
+  "imageUrl": "/images/palak-paneer.svg",
+  "cuisine": "North Indian",
+  "category": "Dinner",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 20,
+  "difficulty": "Easy",
+  "servings": 3,
+  "rating": 4.5,
+  "ingredients": [
+   {
+    "name": "Spinach",
+    "amount": 500,
+    "unit": "g"
+   },
+   {
+    "name": "Paneer",
+    "amount": 200,
+    "unit": "g"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Tomato",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Ginger garlic paste",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Cumin seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Garam masala",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Cream",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Blanch the spinach in hot water for 2 minutes, then blend it into a smooth puree.",
+   "Heat oil, crackle the cumin seeds and fry the onion until soft.",
+   "Add ginger garlic paste and the chopped tomato, and cook until the tomato breaks down.",
+   "Pour in the spinach puree, add garam masala and salt, and cook for 5 minutes.",
+   "Add the paneer cubes and cream, simmer for 3 minutes and serve with roti."
+  ],
+  "nutritionalInformation": {
+   "calories": "300 kcal",
+   "protein": "16 g",
+   "carbs": "14 g",
+   "fat": "21 g",
+   "fiber": "5 g"
+  }
+ },
+ {
+  "title": "Dal Tadka",
+  "description": "Yellow lentils finished with a sizzling ghee, garlic and cumin tempering.",
+  "imageUrl": "/images/dal-tadka.svg",
+  "cuisine": "North Indian",
+  "category": "Lunch",
+  "diet": "Vegetarian",
+  "preparationTime": 10,
+  "cookingTime": 25,
+  "difficulty": "Easy",
+  "servings": 4,
+  "rating": 4.3,
+  "ingredients": [
+   {
+    "name": "Toor dal",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Tomato",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Ghee",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Cumin seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Garlic",
+    "amount": 4,
+    "unit": "cloves"
+   },
+   {
+    "name": "Turmeric powder",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Red chilli powder",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Coriander leaves",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Wash the toor dal and pressure cook it with turmeric, salt and 3 cups of water until soft.",
+   "Heat ghee in a pan and fry the cumin seeds and chopped garlic until fragrant.",
+   "Add the onion and fry until golden, then add the tomato and red chilli powder.",
+   "Cook for 3 minutes and pour this tempering over the cooked dal.",
+   "Mix well, garnish with coriander leaves and serve with rice or roti."
+  ],
+  "nutritionalInformation": {
+   "calories": "230 kcal",
+   "protein": "12 g",
+   "carbs": "34 g",
+   "fat": "7 g",
+   "fiber": "8 g"
+  }
+ },
+ {
+  "title": "Vegetable Samosa",
+  "description": "Crisp pastry triangles filled with spiced potato and peas. The perfect evening snack.",
+  "imageUrl": "/images/vegetable-samosa.svg",
+  "cuisine": "North Indian",
+  "category": "Snacks",
+  "diet": "Vegetarian",
+  "preparationTime": 30,
+  "cookingTime": 20,
+  "difficulty": "Hard",
+  "servings": 6,
+  "rating": 4.5,
+  "ingredients": [
+   {
+    "name": "Maida (all purpose flour)",
+    "amount": 2,
+    "unit": "cups"
+   },
+   {
+    "name": "Potato",
+    "amount": 3,
+    "unit": "medium"
+   },
+   {
+    "name": "Green peas",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Green chilli",
+    "amount": 2,
+    "unit": "pieces"
+   },
+   {
+    "name": "Garam masala",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Cumin seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 500,
+    "unit": "ml"
+   },
+   {
+    "name": "Water",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Knead the maida with oil, salt and water into a stiff dough. Cover it and rest for 30 minutes.",
+   "Boil and mash the potatoes. Heat a little oil, fry cumin seeds, green chilli, peas and the mashed potato with garam masala.",
+   "Roll the dough into small circles, cut each into two halves and shape each half into a cone.",
+   "Fill the cone with the potato mixture, seal the edges with water and press them firmly.",
+   "Deep fry on medium heat until the samosas are golden and crisp. Serve with mint chutney."
+  ],
+  "nutritionalInformation": {
+   "calories": "260 kcal",
+   "protein": "5 g",
+   "carbs": "38 g",
+   "fat": "10 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Poha",
+  "description": "Flattened rice tossed with peanuts, turmeric and lemon. A light 20-minute breakfast.",
+  "imageUrl": "/images/poha.svg",
+  "cuisine": "North Indian",
+  "category": "Breakfast",
+  "diet": "Vegetarian",
+  "preparationTime": 10,
+  "cookingTime": 10,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.1,
+  "ingredients": [
+   {
+    "name": "Poha (flattened rice)",
+    "amount": 2,
+    "unit": "cups"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Peanuts",
+    "amount": 0.25,
+    "unit": "cup"
+   },
+   {
+    "name": "Turmeric powder",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Mustard seeds",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Curry leaves",
+    "amount": 8,
+    "unit": "leaves"
+   },
+   {
+    "name": "Lemon",
+    "amount": 1,
+    "unit": "piece"
+   },
+   {
+    "name": "Oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Rinse the poha in water for a minute and drain it well.",
+   "Heat oil, fry the peanuts until golden and take them out.",
+   "Crackle the mustard seeds, add curry leaves, onion and turmeric, and fry until the onion is soft.",
+   "Add the poha and salt, and mix gently on low heat for 3 minutes.",
+   "Squeeze in lemon juice, top with the peanuts and serve hot."
+  ],
+  "nutritionalInformation": {
+   "calories": "250 kcal",
+   "protein": "6 g",
+   "carbs": "42 g",
+   "fat": "8 g",
+   "fiber": "3 g"
+  }
+ },
+ {
+  "title": "Greek Salad",
+  "description": "Crunchy cucumber, tomatoes, olives and feta dressed with lemon and oregano. No cooking needed.",
+  "imageUrl": "/images/greek-salad.svg",
+  "cuisine": "Mediterranean",
+  "category": "Lunch",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 0,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.3,
+  "ingredients": [
+   {
+    "name": "Cucumber",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Tomato",
+    "amount": 2,
+    "unit": "medium"
+   },
+   {
+    "name": "Feta cheese",
+    "amount": 100,
+    "unit": "g"
+   },
+   {
+    "name": "Olives",
+    "amount": 10,
+    "unit": "pieces"
+   },
+   {
+    "name": "Red onion",
+    "amount": 0.5,
+    "unit": "medium"
+   },
+   {
+    "name": "Olive oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Lemon juice",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Oregano",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 0.5,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Chop the cucumber and tomatoes into bite sized pieces and thinly slice the red onion.",
+   "Put the vegetables, olives and half of the feta in a bowl.",
+   "Whisk the olive oil, lemon juice, oregano and salt into a dressing.",
+   "Pour the dressing over the salad, toss gently and crumble the remaining feta on top.",
+   "Serve immediately, chilled."
+  ],
+  "nutritionalInformation": {
+   "calories": "240 kcal",
+   "protein": "9 g",
+   "carbs": "14 g",
+   "fat": "17 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Spaghetti Aglio e Olio",
+  "description": "Spaghetti tossed in garlic, olive oil and chilli flakes. A five-ingredient Italian classic.",
+  "imageUrl": "/images/spaghetti-aglio-e-olio.svg",
+  "cuisine": "Italian",
+  "category": "Dinner",
+  "diet": "Vegetarian",
+  "preparationTime": 10,
+  "cookingTime": 15,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.4,
+  "ingredients": [
+   {
+    "name": "Spaghetti",
+    "amount": 200,
+    "unit": "g"
+   },
+   {
+    "name": "Garlic",
+    "amount": 6,
+    "unit": "cloves"
+   },
+   {
+    "name": "Olive oil",
+    "amount": 4,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Red chilli flakes",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Parsley",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Black pepper",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Parmesan cheese",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 1,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Boil the spaghetti in salted water until al dente. Save half a cup of the pasta water before draining.",
+   "Warm the olive oil in a wide pan and gently fry the sliced garlic with the chilli flakes until golden.",
+   "Add the drained spaghetti and a splash of pasta water, and toss well.",
+   "Season with salt and black pepper, then mix in the parsley.",
+   "Serve topped with grated parmesan cheese."
+  ],
+  "nutritionalInformation": {
+   "calories": "470 kcal",
+   "protein": "14 g",
+   "carbs": "72 g",
+   "fat": "15 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Margherita Pizza",
+  "description": "Thin crust pizza with tomato sauce, mozzarella and fresh basil. Ready in 35 minutes.",
+  "imageUrl": "/images/margherita-pizza.svg",
+  "cuisine": "Italian",
+  "category": "Dinner",
+  "diet": "Vegetarian",
+  "preparationTime": 20,
+  "cookingTime": 15,
+  "difficulty": "Medium",
+  "servings": 2,
+  "rating": 4.6,
+  "ingredients": [
+   {
+    "name": "Pizza base",
+    "amount": 1,
+    "unit": "piece"
+   },
+   {
+    "name": "Tomato sauce",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Mozzarella cheese",
+    "amount": 150,
+    "unit": "g"
+   },
+   {
+    "name": "Basil leaves",
+    "amount": 8,
+    "unit": "leaves"
+   },
+   {
+    "name": "Olive oil",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Oregano",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 0.5,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Preheat the oven to 220 degrees Celsius.",
+   "Spread the tomato sauce evenly over the pizza base and season it with salt and oregano.",
+   "Tear the mozzarella and arrange it on top, then drizzle with olive oil.",
+   "Bake for 12 to 15 minutes until the cheese melts and the crust turns golden.",
+   "Top with fresh basil leaves, slice and serve hot."
+  ],
+  "nutritionalInformation": {
+   "calories": "480 kcal",
+   "protein": "20 g",
+   "carbs": "58 g",
+   "fat": "18 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Thai Green Curry",
+  "description": "Fragrant coconut curry with chicken, bamboo shoots and Thai basil. Restaurant style at home.",
+  "imageUrl": "/images/thai-green-curry.svg",
+  "cuisine": "Thai",
+  "category": "Dinner",
+  "diet": "Non-Vegetarian",
+  "preparationTime": 20,
+  "cookingTime": 20,
+  "difficulty": "Medium",
+  "servings": 4,
+  "rating": 4.5,
+  "ingredients": [
+   {
+    "name": "Chicken",
+    "amount": 300,
+    "unit": "g"
+   },
+   {
+    "name": "Green curry paste",
+    "amount": 3,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Coconut milk",
+    "amount": 400,
+    "unit": "ml"
+   },
+   {
+    "name": "Bamboo shoots",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Capsicum",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Thai basil leaves",
+    "amount": 10,
+    "unit": "leaves"
+   },
+   {
+    "name": "Fish sauce",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Brown sugar",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 1,
+    "unit": "tbsp"
+   }
+  ],
+  "instructions": [
+   "Heat oil in a wok and fry the green curry paste for a minute until it smells fragrant.",
+   "Add the chicken pieces and cook for 5 minutes, stirring often.",
+   "Pour in the coconut milk and bring it to a gentle simmer.",
+   "Add the bamboo shoots and capsicum, and cook for 8 minutes.",
+   "Season with fish sauce and brown sugar, stir in the basil leaves and serve with jasmine rice."
+  ],
+  "nutritionalInformation": {
+   "calories": "390 kcal",
+   "protein": "26 g",
+   "carbs": "12 g",
+   "fat": "27 g",
+   "fiber": "4 g"
+  }
+ },
+ {
+  "title": "Chicken Fried Rice",
+  "description": "Wok-tossed rice with chicken, egg and vegetables in a light soy dressing. A 30-minute dinner.",
+  "imageUrl": "/images/chicken-fried-rice.svg",
+  "cuisine": "Chinese",
+  "category": "Dinner",
+  "diet": "Non-Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 15,
+  "difficulty": "Easy",
+  "servings": 3,
+  "rating": 4.4,
+  "ingredients": [
+   {
+    "name": "Cooked rice",
+    "amount": 3,
+    "unit": "cups"
+   },
+   {
+    "name": "Chicken",
+    "amount": 250,
+    "unit": "g"
+   },
+   {
+    "name": "Egg",
+    "amount": 2,
+    "unit": "pieces"
+   },
+   {
+    "name": "Spring onion",
+    "amount": 3,
+    "unit": "stalks"
+   },
+   {
+    "name": "Carrot",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Soy sauce",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Garlic",
+    "amount": 3,
+    "unit": "cloves"
+   },
+   {
+    "name": "Oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Black pepper",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 0.5,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Heat one spoon of oil in a wok and scramble the eggs. Remove and keep them aside.",
+   "Add the remaining oil, fry the garlic and the chopped chicken until the chicken is cooked through.",
+   "Add the carrot and spring onion whites and stir fry on high heat for 2 minutes.",
+   "Add the cold cooked rice, soy sauce, salt and pepper, and toss well for 3 minutes.",
+   "Mix in the scrambled egg and spring onion greens, and serve hot."
+  ],
+  "nutritionalInformation": {
+   "calories": "430 kcal",
+   "protein": "28 g",
+   "carbs": "56 g",
+   "fat": "11 g",
+   "fiber": "3 g"
+  }
+ },
+ {
+  "title": "Banana Oats Smoothie",
+  "description": "A creamy, fibre-rich breakfast smoothie with banana, oats and curd. Ready in 5 minutes.",
+  "imageUrl": "/images/banana-oats-smoothie.svg",
+  "cuisine": "Continental",
+  "category": "Snacks",
+  "diet": "Vegetarian",
+  "preparationTime": 5,
+  "cookingTime": 0,
+  "difficulty": "Easy",
+  "servings": 1,
+  "rating": 4.2,
+  "ingredients": [
+   {
+    "name": "Banana",
+    "amount": 2,
+    "unit": "medium"
+   },
+   {
+    "name": "Oats",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Milk",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Curd",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Honey",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Almonds",
+    "amount": 8,
+    "unit": "pieces"
+   },
+   {
+    "name": "Cinnamon powder",
+    "amount": 0.25,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Soak the oats in the milk for 5 minutes so that they soften.",
+   "Add the chopped banana, curd, honey, almonds and cinnamon to a blender.",
+   "Blend everything until smooth and creamy.",
+   "Pour into a glass, add a few ice cubes and serve chilled."
+  ],
+  "nutritionalInformation": {
+   "calories": "290 kcal",
+   "protein": "12 g",
+   "carbs": "46 g",
+   "fat": "7 g",
+   "fiber": "6 g"
+  }
+ },
+ {
+  "title": "Fruit Chaat",
+  "description": "A fresh mix of seasonal fruits with chaat masala, lemon and mint. A healthy no-cook snack.",
+  "imageUrl": "/images/fruit-chaat.svg",
+  "cuisine": "North Indian",
+  "category": "Snacks",
+  "diet": "Vegetarian",
+  "preparationTime": 10,
+  "cookingTime": 0,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.2,
+  "ingredients": [
+   {
+    "name": "Apple",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Banana",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Pomegranate seeds",
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   {
+    "name": "Papaya",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Chaat masala",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Lemon juice",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Honey",
+    "amount": 1,
+    "unit": "tsp"
+   },
+   {
+    "name": "Mint leaves",
+    "amount": 5,
+    "unit": "leaves"
+   }
+  ],
+  "instructions": [
+   "Chop the apple, banana and papaya into small cubes.",
+   "Put all the fruits and pomegranate seeds into a mixing bowl.",
+   "Add the lemon juice, honey and chaat masala.",
+   "Toss gently, garnish with torn mint leaves and serve immediately."
+  ],
+  "nutritionalInformation": {
+   "calories": "150 kcal",
+   "protein": "2 g",
+   "carbs": "36 g",
+   "fat": "0.5 g",
+   "fiber": "6 g"
+  }
+ },
+ {
+  "title": "Quinoa Salad",
+  "description": "Protein-rich quinoa tossed with crunchy vegetables in a lemon-olive dressing.",
+  "imageUrl": "/images/quinoa-salad.svg",
+  "cuisine": "Mediterranean",
+  "category": "Lunch",
+  "diet": "Vegetarian",
+  "preparationTime": 15,
+  "cookingTime": 15,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.3,
+  "ingredients": [
+   {
+    "name": "Quinoa",
+    "amount": 1,
+    "unit": "cup"
+   },
+   {
+    "name": "Cucumber",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Cherry tomatoes",
+    "amount": 10,
+    "unit": "pieces"
+   },
+   {
+    "name": "Bell pepper",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Lemon juice",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Olive oil",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Coriander leaves",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "name": "Black pepper",
+    "amount": 0.5,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Rinse the quinoa well and cook it in 2 cups of water for 15 minutes until fluffy. Cool it down.",
+   "Chop the cucumber, cherry tomatoes and bell pepper into small pieces.",
+   "Whisk the lemon juice, olive oil, salt and pepper in a small bowl.",
+   "Mix the cooled quinoa with the vegetables, pour the dressing over and toss well.",
+   "Garnish with coriander leaves and serve chilled."
+  ],
+  "nutritionalInformation": {
+   "calories": "320 kcal",
+   "protein": "11 g",
+   "carbs": "46 g",
+   "fat": "12 g",
+   "fiber": "7 g"
+  }
+ },
+ {
+  "title": "Egg Bhurji",
+  "description": "Soft scrambled eggs cooked with onion, tomato and Indian spices. A quick protein breakfast.",
+  "imageUrl": "/images/egg-bhurji.svg",
+  "cuisine": "North Indian",
+  "category": "Breakfast",
+  "diet": "Non-Vegetarian",
+  "preparationTime": 5,
+  "cookingTime": 10,
+  "difficulty": "Easy",
+  "servings": 2,
+  "rating": 4.4,
+  "ingredients": [
+   {
+    "name": "Egg",
+    "amount": 4,
+    "unit": "pieces"
+   },
+   {
+    "name": "Onion",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Tomato",
+    "amount": 1,
+    "unit": "medium"
+   },
+   {
+    "name": "Green chilli",
+    "amount": 1,
+    "unit": "piece"
+   },
+   {
+    "name": "Turmeric powder",
+    "amount": 0.25,
+    "unit": "tsp"
+   },
+   {
+    "name": "Coriander leaves",
+    "amount": 2,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Oil",
+    "amount": 1,
+    "unit": "tbsp"
+   },
+   {
+    "name": "Salt",
+    "amount": 0.5,
+    "unit": "tsp"
+   }
+  ],
+  "instructions": [
+   "Heat oil in a pan and fry the chopped onion and green chilli until soft.",
+   "Add the chopped tomato, turmeric and salt, and cook for 2 minutes.",
+   "Beat the eggs lightly and pour them into the pan.",
+   "Scramble on low heat until the eggs are just set and still soft.",
+   "Garnish with coriander leaves and serve with pav or roti."
+  ],
+  "nutritionalInformation": {
+   "calories": "210 kcal",
+   "protein": "14 g",
+   "carbs": "8 g",
+   "fat": "14 g",
+   "fiber": "2 g"
+  }
+ }
+]

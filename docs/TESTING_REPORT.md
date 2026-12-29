@@ -1,15 +1,16 @@
 # MealMate – Testing Report
 
-**Environment:** Python 3.12 · Flask 3.0.3 · Flask-SQLAlchemy 3.1.1 · SQLAlchemy 2.0.36 · PyMySQL 1.1.1 ·
+**Environment:** Java 17 · Spring Boot 3.3.5 · Spring Data JPA (Hibernate 6) · MySQL 8 (connector-j) · JUnit 5 + MockMvc + H2 ·
 Node 20 · React 18 · Vite 5.4 · Bootstrap 5.3
 
-**Automated test file:** `tests/test_api.py` (47 tests)
-**Command:** `python -m unittest discover -s tests -v`
+**Automated test file:** `src/test/java/com/mealmate/MealMateApiTests.java` (47 tests)
+**Command:** `mvn test`
 **Result: 47 / 47 passed (OK).**
 
-The tests set `DATABASE_URL` to a temporary SQLite file before importing the app, so they run
+The tests start Spring Boot with the `test` profile, which points the datasource at an in-memory
+H2 database in MySQL mode (`src/test/resources/application-test.properties`). They therefore run
 anywhere (no MySQL needed) and never touch the real `mealmate` database. The application code
-itself is the same — SQLAlchemy generates the SQL for whichever database is configured.
+itself is the same — Hibernate generates the SQL for whichever database is configured.
 
 ---
 
@@ -71,7 +72,7 @@ Each test starts from a clean, freshly seeded database, so the tests do not depe
 
 ## 2. Browser testing (real server + headless Chrome)
 
-The Flask API ran on `127.0.0.1:5000` serving the built React app (`npm run build`). All pages were
+The Spring Boot API ran on `127.0.0.1:8090` serving the built React app (`npm run build`). All pages were
 driven at 1280×950 and 390×844 (mobile). **Console errors: none.**
 
 | Step | Action | Expected | Observed |
@@ -103,7 +104,7 @@ driven at 1280×950 and 390×844 (mobile). **Console errors: none.**
 ## 3. Persistence check
 
 1. Register, add a favourite, plan a meal and generate the shopping list.
-2. Stop Flask (Ctrl + C) and start it again (and restart MySQL if you like).
+2. Stop the Spring Boot server (Ctrl + C) and start it again (and restart MySQL if you like).
 3. Log in again.
 
 Everything is still there because it is stored in the MySQL database `mealmate`. On startup
