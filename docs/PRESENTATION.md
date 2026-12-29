@@ -91,6 +91,11 @@ needed:
 4. **"You may also like"** – a Jaccard similarity over ingredient sets plus a cuisine bonus
    suggests four similar recipes on every recipe page (`GET /api/recipes/{id}/similar`).
 
+5. **AI assistant (agent)** – a chat widget on every page. It understands the question (intent
+   detection), calls the right internal tool (recipe search, pantry matcher, nutrition, meal plan,
+   shopping list, favourites) and answers with recipe cards, links and follow-up suggestions.
+   It needs no external AI key, so it works offline during the demo (`POST /api/assistant/chat`).
+
 ## 6. Advantages
 
 - One place for discovery → planning → shopping.
@@ -195,7 +200,7 @@ errors; each page script (`recipes.js`, `planner.js`, `shopping.js`, `dashboard.
 the part of the page that changed and shows a Bootstrap toast for success or failure.
 
 **11. How did you test the project?**
-47 automated JUnit 5 + MockMvc tests against an in-memory H2 database (authentication, filters, favourites,
+56 automated JUnit 5 + MockMvc tests against an in-memory H2 database (authentication, filters, favourites,
 planner CRUD, shopping generation, dashboard, user isolation, page protection) plus a manual
 browser walkthrough of all 9 pages at desktop and mobile sizes, checking the console for errors.
 

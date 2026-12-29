@@ -24,7 +24,28 @@ and *what do I need to buy?*.
 - The shopping list is generated from the planned recipes, adding up the same ingredient when the
   units match.
 - **Smart Kitchen**: cook from what you have, auto-plan your week, weekly nutrition, similar recipes.
+- **AI assistant**: a chat widget on every page that answers questions using the app's own data
+  (recipes, meal plan, nutrition, shopping list, favourites) and suggests recipes.
 - Data lives in a MySQL database (`mealmate`), so nothing is lost when the servers restart.
+
+---
+
+### The AI assistant (agent)
+
+A chat button (bottom-right, "Ask AI") is available on every page. The agent works in three steps:
+
+1. **Understand** – keyword rules pick the intent: greeting, pantry ("I have onion, tomato"),
+   recipe search ("paneer", "quick breakfast under 20 minutes"), meal plan ("what's for dinner
+   today?"), nutrition ("how many calories this week?"), shopping ("what do I need to buy?"),
+   favourites ("my favourites") or FAQ ("how do I save a recipe?").
+2. **Act** – it calls the matching service (RecipeService search, SmartService pantry matcher /
+   nutrition, DashboardService, ShoppingService, FavoriteRepository) with the logged-in user from
+   the session. Personal questions ask you to log in first.
+3. **Answer** – a plain-language reply plus clickable recipe cards, page links and follow-up
+   suggestions.
+
+It runs fully on the project's own data — no API key, no internet call, so it also works offline
+in a lab demo.
 
 ---
 
@@ -60,7 +81,7 @@ one place.
 | Security | BCrypt password hashing (`spring-security-crypto`), `HttpSession` login, session cookie |
 | Build tool | **Maven 3.9** (`pom.xml`) |
 | Frontend | React 18, Vite 5, React Router 6, Fetch API, Bootstrap 5.3, Bootstrap Icons |
-| Testing | JUnit 5 + MockMvc + H2 in-memory database (47 tests) |
+| Testing | JUnit 5 + MockMvc + H2 in-memory database (56 tests) |
 | Tools | IntelliJ IDEA / VS Code, Node.js 18+, MySQL Workbench |
 
 ---
@@ -126,6 +147,7 @@ MealMate/
 │   │   ├── PlannerService.java     # 7-day grid
 │   │   ├── ShoppingService.java    # generate list, combine ingredients
 │   │   ├── SmartService.java       # similar, pantry matcher, auto-plan, nutrition
+│   │   ├── AssistantService.java   # the AI agent: intent -> tool -> answer
 │   │   ├── DashboardService.java
 │   │   ├── Mapper.java  Json.java  # entity -> JSON helpers
 │   ├── web/                      # REST controllers
@@ -136,6 +158,7 @@ MealMate/
 │   │   ├── ShoppingController.java   /api/shopping-list ...
 │   │   ├── DashboardController.java  /api/dashboard
 │   │   ├── SmartController.java      /api/smart-plan /api/pantry/match /api/nutrition/week ...
+│   │   ├── AssistantController.java  /api/assistant/chat
 │   │   ├── HealthController.java     /api/health
 │   │   ├── AuthHelper.java  ApiException.java  ApiExceptionHandler.java  Params.java
 │   └── config/
@@ -155,7 +178,8 @@ MealMate/
 │   ├── public/images/            # 28 recipe illustrations + fallback.svg
 │   └── src/
 │       ├── main.jsx  App.jsx  api.js  auth.jsx  toast.jsx  styles.css
-│       ├── components/           # Navbar, Footer, RecipeCard, Modal, ProtectedRoute, Spinner
+│       ├── components/           # Navbar, Footer, RecipeCard, Modal, ProtectedRoute, Spinner,
+│       │                         # AssistantWidget (the chat bubble)
 │       └── pages/                # Home, Login, Register, Recipes, RecipeDetails,
 │                                 # Favorites, MealPlanner, ShoppingList, Dashboard, SmartKitchen
 └── docs/                         # API docs, testing report, viva guide, presentation, screenshots
@@ -198,6 +222,7 @@ empty database itself.
 | Shopping list | Generate from meal plan, combine same ingredient + same unit, tick / untick, add, remove, clear | `web/ShoppingController.java`, `service/ShoppingService.java` |
 | Dashboard | Recipe / favourite / planned counts, today's meals, this week at a glance, upcoming meals, shopping progress | `web/DashboardController.java`, `pages/Dashboard.jsx` |
 | **Smart Kitchen** | Pantry matcher, auto-plan a week, weekly nutrition, "you may also like" | `service/SmartService.java`, `web/SmartController.java`, `pages/SmartKitchen.jsx` |
+| **AI assistant** | Chat widget on every page: understands the question, calls the right tool (search, pantry, nutrition, plan, shopping, favourites) and answers with recipe cards | `service/AssistantService.java`, `web/AssistantController.java`, `components/AssistantWidget.jsx` |
 
 ---
 
@@ -226,6 +251,7 @@ Full details with request/response examples: **`docs/API_DOCUMENTATION.md`**.
 | POST | `/api/pantry/match` | no | Rank recipes by the ingredients you have |
 | POST | `/api/smart-plan` | yes | Auto-fill the week |
 | GET | `/api/nutrition/week` | yes | Calories / protein per day |
+| POST | `/api/assistant/chat` | no | Ask the AI assistant (works logged out for general questions) |
 
 **Status codes:** 200 OK · 201 Created · 400 Bad Request · 401 Not logged in · 404 Not found ·
 409 Conflict (duplicate) · 500 Server error.
@@ -301,7 +327,7 @@ You can also build a jar: `mvn clean package` → `java -jar target/mealmate-1.0
 mvn test
 ```
 
-All **47 tests** should pass (`Tests run: 47, Failures: 0, Errors: 0`). They run on an in-memory
+All **56 tests** should pass (`Tests run: 56, Failures: 0, Errors: 0`). They run on an in-memory
 H2 database in MySQL mode (`src/test/resources/application-test.properties`), so they never touch
 your real MySQL data.
 
@@ -327,7 +353,7 @@ See **`docs/TESTING_REPORT.md`** for the test table and the browser walkthrough 
 | File | Contents |
 |------|----------|
 | `docs/API_DOCUMENTATION.md` | Every endpoint with request/response examples and status codes |
-| `docs/TESTING_REPORT.md` | 47 automated tests + browser test results |
+| `docs/TESTING_REPORT.md` | 56 automated tests + browser test results |
 | `docs/VIVA_GUIDE.md` | Architecture walk-through, likely viva questions and answers |
 | `docs/PRESENTATION.md` | Abstract, problem statement, objectives, existing vs proposed system, advantages, limitations, future scope, conclusion |
 | `docs/DEMO_CHECKLIST.md` | 15-step demonstration checklist + screenshot list |

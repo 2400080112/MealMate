@@ -238,6 +238,29 @@ The list of the logged-in user only — other users' items are never touched.
 
 ---
 
+## 6b. AI assistant
+
+### POST /api/assistant/chat
+
+Body: `{"message": "what can I cook with paneer?"}` — works logged out for general questions;
+personal answers (plan, nutrition, shopping, favourites) need the session cookie.
+
+```json
+{
+  "reply": "You have onion, tomato, rice. I found 21 recipe(s) you can cook - best match: Rajma Chawal (30% of its ingredients).",
+  "intent": "pantry",
+  "recipes": [ { "id": 14, "title": "Rajma Chawal", "image_url": "/images/rajma-chawal.svg",
+                 "category": "Lunch", "total_time": 50, "match_percent": 30 } ],
+  "links": [ { "label": "Open Smart Kitchen", "href": "/smart" } ],
+  "suggestions": ["Quick dinner under 30 minutes", "What can I cook with paneer?", "My shopping list"]
+}
+```
+
+`intent` is one of: `greeting`, `help`, `pantry`, `recipe_search`, `plan`, `nutrition`,
+`shopping`, `favorites`, `faq`, `unknown`. `400 {"error": "Please type a message."}` for an empty message.
+
+---
+
 ## 7. Frontend routes (React Router, not API)
 
 The UI is a Vite + React single-page app in `frontend/`. Spring Boot serves the built files at `/`

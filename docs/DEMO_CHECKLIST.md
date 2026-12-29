@@ -41,7 +41,7 @@ Open **http://localhost:5173**. Have a second tab ready with `docs/architecture.
 | 15 | Logout | Press **Logout** → open `/dashboard` directly → it redirects to `/login`. This shows the pages are protected. |
 
 **Extra (if time allows):** open DevTools → Network tab and show one API call returning JSON;
-then run `mvn test` and show 47 tests passing.
+then run `mvn test` and show 56 tests passing.
 
 ---
 
@@ -68,12 +68,14 @@ Desktop shots at 1280×800, mobile shots at 390×844.
 | 14 | Dashboard | 4 stat cards, today's meals, week strip, upcoming meals, shopping progress | `09-dashboard-filled.png` |
 | 15 | Mobile pages | Home + dashboard + planner in one column | `10-mobile-home.png`, `11-mobile-recipes.png` |
 | 16 | Database | MySQL Workbench showing the `mealmate` schema — 5 tables | take fresh |
-| 17 | Tests passing | Terminal with `mvn test` → Tests run: 47, Failures: 0 | take fresh |
+| 17 | Tests passing | Terminal with `mvn test` → Tests run: 56, Failures: 0 | take fresh |
 | 18 | Terminal | `mvn spring-boot:run` output with the local URL | take fresh |
 
 **Database screenshot tip:** open **MySQL Workbench** → your `mealmate` connection → Schemas →
 `mealmate` → Tables: `users`, `recipes`, `favorites`, `meal_plans`, `shopping_list`. Right-click
 `recipes` → "Select Rows" to show the 28 seeded recipes.
+
+**AI assistant bonus (30 seconds):** press the **Ask AI** button (bottom-right) → type "I have onion, tomato, rice" → show the recipe cards → click a suggestion chip.
 
 **Smart Kitchen bonus steps (30 seconds):** open **Smart** in the navbar, type `onion, tomato, rice`
 → matches appear with % badges → press **Add missing** → the shopping list gains the missing items.

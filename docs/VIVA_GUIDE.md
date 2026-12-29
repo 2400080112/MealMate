@@ -100,6 +100,15 @@ slot, +1.5 for Lunch/Dinner flexibility, −2.5 for every time the recipe is alr
 and −0.5 if the same cuisine is already on that day. The highest score wins; existing meals are
 kept unless the user ticks "replace".
 
+**Q: How does the AI assistant work?**
+It is an agent loop in `AssistantService`: (1) understand the message with keyword rules to pick an
+intent (pantry, recipe search, plan, nutrition, shopping, favourites, FAQ), (2) call the matching
+tool — for example the pantry matcher or the nutrition service — using the logged-in user from the
+session, (3) build an answer with a text reply, recipe cards, page links and follow-up
+suggestions. `POST /api/assistant/chat` returns that JSON and the React widget
+(`AssistantWidget.jsx`) renders it as a chat. No external AI service is called, so it works
+offline; the same interface could be backed by an LLM later.
+
 **Q: What was the hardest part?**
 Keeping the meal planner in sync: one slot can only hold one recipe, so the planner page has to
 distinguish "add" (POST) from "change" (PUT), and the backend has to reject a slot clash.
@@ -123,4 +132,4 @@ add recipes, password reset by email, and a PostgreSQL deployment.
 8. **Shopping list** – press "Generate from meal plan", show combined ingredients, tick one item.
 9. **Dashboard** – counts updated, upcoming meals, shopping summary.
 10. **Logout** and try `/dashboard` – redirected to login (protection works).
-11. Run `mvn test` – 47 tests pass.
+11. Run `mvn test` – 56 tests pass.

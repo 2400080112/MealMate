@@ -3,9 +3,9 @@
 **Environment:** Java 17 · Spring Boot 3.3.5 · Spring Data JPA (Hibernate 6) · MySQL 8 (connector-j) · JUnit 5 + MockMvc + H2 ·
 Node 20 · React 18 · Vite 5.4 · Bootstrap 5.3
 
-**Automated test file:** `src/test/java/com/mealmate/MealMateApiTests.java` (47 tests)
+**Automated test file:** `src/test/java/com/mealmate/MealMateApiTests.java` (56 tests)
 **Command:** `mvn test`
-**Result: 47 / 47 passed (OK).**
+**Result: 56 / 56 passed (OK).**
 
 The tests start Spring Boot with the `test` profile, which points the datasource at an in-memory
 H2 database in MySQL mode (`src/test/resources/application-test.properties`). They therefore run
@@ -65,6 +65,15 @@ itself is the same — Hibernate generates the SQL for whichever database is con
 | 45 | `test_nutrition_week` | 7 days of calories/protein from a smart plan; averages and totals present | PASS |
 | 46 | `test_add_recipe_ingredients_to_shopping_list` | Adds a recipe's ingredients once, second call adds 0 | PASS |
 | 47 | `test_add_only_missing_ingredients` | `{"only": ["Salt"]}` adds exactly that one item | PASS |
+| 48 | `assistantGreeting` | "hello" → intent greeting, friendly reply + suggestions | PASS |
+| 49 | `assistantPantryMatcher` | "I have onion, tomato, rice" → pantry intent, 3 recipe cards with match %, Smart Kitchen link | PASS |
+| 50 | `assistantRecipeSearch` | "paneer" → recipe_search intent with recipes | PASS |
+| 51 | `assistantQuickBreakfast` | "quick breakfast under 20 minutes" → only Breakfast recipes ≤ 20 min | PASS |
+| 52 | `assistantNutritionNeedsLogin` | personal question without a session → "please log in" reply | PASS |
+| 53 | `assistantNutritionWhenLoggedIn` | after auto-plan, "how many calories this week?" → answer with kcal | PASS |
+| 54 | `assistantShoppingList` | "what do I need to buy?" → lists the remaining items | PASS |
+| 55 | `assistantMealPlanForToday` | "what's for dinner today?" → the planned recipe | PASS |
+| 56 | `assistantRejectsEmptyMessage` | blank message → 400 | PASS |
 
 Each test starts from a clean, freshly seeded database, so the tests do not depend on each other.
 
@@ -98,6 +107,11 @@ driven at 1280×950 and 390×844 (mobile). **Console errors: none.**
 | 19 | Calories per day in the planner | 1690, 1300, 1010, 1320, 1330, 1270, 1150 kcal | ✅ |
 | 20 | Recipe page | "You may also like" shows 4 similar recipes | ✅ |
 | 21 | Dashboard nutrition | 7 bars with kcal per day, average line | ✅ |
+| 22 | **AI assistant** (chat button bottom-right) | Welcome message + 3 suggestion chips | ✅ |
+| 23 | Type "I have onion, tomato, rice" | "I found 21 recipe(s) … best match: Rajma Chawal (30%)" + 3 recipe cards in the chat | ✅ |
+| 24 | Click a suggestion chip | New answer appears (pantry match for paneer) | ✅ |
+| 25 | Logged in, add "Basmati rice" then ask "what do I need to buy?" | "You still need 1 item(s): Basmati rice (2 kg)" | ✅ |
+| 26 | Mobile 390 px | Chat panel fits the screen, send button visible | ✅ |
 
 ---
 

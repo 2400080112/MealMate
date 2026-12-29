@@ -613,6 +613,101 @@ class MealMateApiTests {
         assertTrue(body.contains("<svg"));
     }
 
+    // ------------------------------------------------------------------ 10. Assistant (AI agent)
+    private JsonNode ask(String message, MockHttpSession session) throws Exception {
+        var request = post("/api/assistant/chat").contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("message", message)));
+        if (session != null) {
+            request = request.session(session);
+        }
+        return read(mockMvc.perform(request).andExpect(status().isOk()).andReturn());
+    }
+
+    @Test
+    void assistantGreeting() throws Exception {
+        JsonNode res = ask("hello", null);
+        assertEquals("greeting", res.get("intent").asText());
+        assertTrue(res.get("reply").asText().toLowerCase().contains("assistant"));
+        assertTrue(res.get("suggestions").size() > 0);
+    }
+
+    @Test
+    void assistantPantryMatcher() throws Exception {
+        JsonNode res = ask("I have onion, tomato, rice", null);
+        assertEquals("pantry", res.get("intent").asText());
+        assertTrue(res.get("reply").asText().contains("onion"));
+        assertTrue(res.get("recipes").size() > 0);
+        assertTrue(res.get("recipes").get(0).has("match_percent"));
+        assertEquals("/smart", res.get("links").get(0).get("href").asText());
+    }
+
+    @Test
+    void assistantRecipeSearch() throws Exception {
+        JsonNode res = ask("paneer", null);
+        assertEquals("recipe_search", res.get("intent").asText());
+        assertTrue(res.get("recipes").size() > 0);
+        assertTrue(res.get("reply").asText().contains("paneer"));
+    }
+
+    @Test
+    void assistantQuickBreakfast() throws Exception {
+        JsonNode res = ask("quick breakfast under 20 minutes", null);
+        assertEquals("recipe_search", res.get("intent").asText());
+        assertTrue(res.get("recipes").size() > 0);
+        for (JsonNode r : res.get("recipes")) {
+            assertEquals("Breakfast", r.get("category").asText());
+            assertTrue(r.get("total_time").asInt() <= 20);
+        }
+    }
+
+    @Test
+    void assistantNutritionNeedsLogin() throws Exception {
+        JsonNode res = ask("how many calories this week", null);
+        assertEquals("nutrition", res.get("intent").asText());
+        assertTrue(res.get("reply").asText().toLowerCase().contains("log in"));
+    }
+
+    @Test
+    void assistantNutritionWhenLoggedIn() throws Exception {
+        MockHttpSession session = register("Test User", "test@example.com");
+        mockMvc.perform(post("/api/smart-plan").session(session).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("start_date", LocalDate.now().with(java.time.DayOfWeek.MONDAY).toString()))))
+                .andExpect(status().isOk());
+
+        JsonNode res = ask("how many calories this week?", session);
+        assertEquals("nutrition", res.get("intent").asText());
+        assertTrue(res.get("reply").asText().contains("kcal"));
+    }
+
+    @Test
+    void assistantShoppingList() throws Exception {
+        MockHttpSession session = register("Test User", "test@example.com");
+        mockMvc.perform(post("/api/shopping-list").session(session).contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("ingredient_name", "Basmati rice", "quantity", "2 kg")))).andExpect(status().isCreated());
+
+        JsonNode res = ask("what do I need to buy?", session);
+        assertEquals("shopping", res.get("intent").asText());
+        assertTrue(res.get("reply").asText().contains("Basmati rice"));
+    }
+
+    @Test
+    void assistantMealPlanForToday() throws Exception {
+        MockHttpSession session = register("Test User", "test@example.com");
+        long id = anyRecipeId();
+        addMeal(session, id, LocalDate.now().toString(), "Dinner");
+
+        JsonNode res = ask("what's for dinner today?", session);
+        assertEquals("plan", res.get("intent").asText());
+        assertTrue(res.get("reply").asText().contains("Dinner"));
+        assertTrue(res.get("recipes").size() > 0);
+    }
+
+    @Test
+    void assistantRejectsEmptyMessage() throws Exception {
+        mockMvc.perform(post("/api/assistant/chat").contentType(MediaType.APPLICATION_JSON)
+                .content(json(Map.of("message", "   ")))).andExpect(status().isBadRequest());
+    }
+
     // ------------------------------------------------------------------ 9. Smart Kitchen
     @Test
     void similarRecipes() throws Exception {
