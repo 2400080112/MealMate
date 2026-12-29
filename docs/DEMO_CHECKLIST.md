@@ -2,12 +2,21 @@
 
 ## Before you start
 
+**Terminal 1 – backend**
+
 ```powershell
 .\venv\Scripts\Activate.ps1
 python app.py
 ```
 
-Open **http://127.0.0.1:5000**. Have a second tab ready with `docs/architecture.svg`.
+**Terminal 2 – frontend**
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open **http://localhost:5173**. Have a second tab ready with `docs/architecture.svg`.
 
 ---
 
@@ -58,10 +67,15 @@ Desktop shots at 1280×800, mobile shots at 390×844.
 | 13 | Shopping list after ticking | Purchased section + updated progress | take fresh |
 | 14 | Dashboard | 4 stat cards, today's meals, week strip, upcoming meals, shopping progress | `09-dashboard-filled.png` |
 | 15 | Mobile pages | Home + dashboard + planner in one column | `10-mobile-home.png`, `11-mobile-recipes.png` |
-| 16 | Database | `instance/mealmate.db` in DB Browser for SQLite — 5 tables | take fresh |
+| 16 | Database | MySQL Workbench showing the `mealmate` schema — 5 tables | take fresh |
 | 17 | Tests passing | Terminal with `python -m unittest discover -s tests -v` → OK | take fresh |
 | 18 | Terminal | `python app.py` output with the local URL | take fresh |
 
-**Database screenshot tip:** install **DB Browser for SQLite** (free), open `instance/mealmate.db`
-and show the *Database Structure* tab with `users`, `recipes`, `favorites`, `meal_plans`,
-`shopping_list`, then the *Browse Data* tab of `recipes` (28 rows).
+**Database screenshot tip:** open **MySQL Workbench** → your `mealmate` connection → Schemas →
+`mealmate` → Tables: `users`, `recipes`, `favorites`, `meal_plans`, `shopping_list`. Right-click
+`recipes` → "Select Rows" to show the 28 seeded recipes.
+
+**Smart Kitchen bonus steps (30 seconds):** open **Smart** in the navbar, type `onion, tomato, rice`
+→ matches appear with % badges → press **Add missing** → the shopping list gains the missing items.
+Then **Meal Planner → Auto-plan week → Fill my week** and show the calories per day on the
+dashboard.

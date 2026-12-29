@@ -6,6 +6,7 @@ from flask import Blueprint, jsonify, request
 
 from extensions import db
 from models.meal_plan import MealPlan
+from models.recipe import Recipe
 from models.shopping_list import ShoppingList
 from routes.helpers import current_user, login_required
 
@@ -191,4 +192,53 @@ def clear_shopping_list():
     db.session.commit()
     return jsonify(
         {"message": f"Cleared {deleted} item(s) from your shopping list.", "deleted": deleted}
+    ), 200
+
+
+@shopping_bp.route("/recipe/<int:recipe_id>", methods=["POST"])
+@login_required
+def add_recipe_ingredients(recipe_id):
+    """Add the ingredients of one recipe to the shopping list.
+
+    Body (optional): {"only": ["Salt", "Oil"]} -> add just those ingredients
+    (used by the "cook from what you have" page to add only what is missing).
+    Ingredients that are already on the list are skipped.
+    """
+    user = current_user()
+    recipe = db.session.get(Recipe, recipe_id)
+    if recipe is None:
+        return jsonify({"error": "Recipe not found."}), 404
+
+    data = request.get_json(silent=True) or {}
+    only = data.get("only")
+    only_set = {str(n).strip().lower() for n in only} if isinstance(only, list) and only else None
+
+    existing = {
+        item.ingredient_name.lower()
+        for item in ShoppingList.query.filter_by(user_id=user.id).all()
+    }
+
+    added = 0
+    for ingredient in recipe.ingredients_list():
+        name = str(ingredient.get("name") or "").strip()
+        if not name or name.lower() in existing:
+            continue
+        if only_set is not None and name.lower() not in only_set:
+            continue
+
+        quantity = _format_amount(float(ingredient.get("amount") or 0))
+        unit = str(ingredient.get("unit") or "").strip()
+        if unit:
+            quantity = f"{quantity} {unit}"
+
+        db.session.add(ShoppingList(user_id=user.id, ingredient_name=name, quantity=quantity))
+        existing.add(name.lower())
+        added += 1
+
+    db.session.commit()
+    return jsonify(
+        {
+            "message": f"Added {added} ingredient(s) from '{recipe.title}' to your shopping list.",
+            "added": added,
+        }
     ), 200

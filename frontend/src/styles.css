@@ -947,3 +947,148 @@ a { text-decoration: none; }
   .mm-card-img img { height: 165px; }
   .mm-section-head-row { align-items: flex-start; }
 }
+
+/* =========================================================
+   React-only pieces: dialog + toast (no Bootstrap JS used)
+   ========================================================= */
+
+.mm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 32, 24, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1050;
+}
+
+.mm-dialog {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(20, 32, 24, 0.28);
+  overflow: hidden;
+}
+
+.mm-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--mm-line);
+}
+.mm-dialog-head h5 { margin: 0; font-weight: 600; font-size: 1.05rem; }
+
+.mm-dialog-x {
+  border: none;
+  background: transparent;
+  color: var(--mm-muted);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+.mm-dialog-x:hover { background: var(--mm-green-light); color: var(--mm-green-dark); }
+
+.mm-dialog-body { padding: 1.1rem 1.25rem; overflow-y: auto; }
+
+.mm-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--mm-line);
+  background: #fffdf9;
+}
+
+.mm-toast-wrap {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1100;
+  max-width: min(360px, calc(100vw - 2rem));
+}
+
+.mm-toast-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  box-shadow: 0 12px 28px rgba(20, 32, 24, 0.22);
+  animation: mm-toast-in 0.2s ease-out;
+}
+.mm-toast-item span { flex: 1; }
+.mm-toast-item button {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1;
+}
+.mm-toast-success { background: #2f7d32; }
+.mm-toast-error { background: #b5351f; }
+.mm-toast-warning { background: #c9821a; }
+
+@keyframes mm-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* the picker list inside the dialog scrolls with the dialog body */
+.mm-picker-list { max-height: 52vh; overflow-y: auto; }
+
+
+/* ------------------------- SMART KITCHEN ------------------------- */
+.mm-chip-btn {
+  border: 1px solid var(--mm-line);
+  background: #fff;
+  color: var(--mm-green-dark);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.84rem;
+  transition: background 0.18s;
+}
+.mm-chip-btn:hover { background: var(--mm-green-light); }
+
+.mm-tag-match {
+  background: var(--mm-green);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+}
+.mm-match-bar { height: 6px; margin: 0.5rem 0 0.6rem; }
+.mm-match-line { font-size: 0.8rem; color: #4b5a50; margin-bottom: 0.4rem; line-height: 1.45; }
+.mm-match-line i { color: var(--mm-green); }
+.mm-match-missing i { color: var(--mm-orange); }
+.mm-match-missing { color: var(--mm-muted); }
+
+/* weekly nutrition bars on the dashboard */
+.mm-nutrition-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.6rem; }
+.mm-nutrition-day { text-align: center; font-size: 0.75rem; color: var(--mm-muted); }
+.mm-nutrition-bar {
+  height: 90px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #fbf9f3;
+  border-radius: 10px;
+  padding: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+.mm-nutrition-fill { width: 60%; border-radius: 6px; background: linear-gradient(180deg, #6cbf6f, var(--mm-green)); min-height: 3px; }
+.mm-nutrition-day.is-today .mm-nutrition-bar { background: var(--mm-green-light); }
+.mm-nutrition-day.is-today span { color: var(--mm-green-dark); font-weight: 600; }
+.mm-nutrition-day strong { display: block; color: var(--mm-ink); font-size: 0.8rem; }
+.mm-day-kcal { font-size: 0.7rem; color: var(--mm-orange); font-weight: 600; }

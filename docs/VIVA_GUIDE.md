@@ -8,7 +8,7 @@ Short, confident answers for the most likely questions. Read this once before th
 
 > "MealMate is a full-stack recipe discovery and meal planning web app. The frontend is HTML,
 > CSS and JavaScript with Bootstrap 5. The backend is Flask with a REST API. Data is stored in
-> SQLite through SQLAlchemy. A user registers, browses and filters 28 recipes, saves favourites,
+> MySQL through SQLAlchemy, with a React (Vite) single-page frontend. A user registers, browses and filters 28 recipes, saves favourites,
 > plans meals for all seven days across breakfast, lunch, dinner and snacks, and then generates a
 > combined grocery shopping list from that plan. Every user has their own data because every
 > table is linked to the logged-in user's id."
@@ -17,11 +17,11 @@ Short, confident answers for the most likely questions. Read this once before th
 
 ## 2. Architecture (say it in this order)
 
-1. **Browser** – Jinja templates render the pages; JavaScript uses the Fetch API to call the JSON endpoints.
+1. **Browser** – a React 18 SPA (Vite) renders the pages; its components call the JSON endpoints with the Fetch API.
 2. **Flask** – `app.py` creates the app, registers six blueprints (`auth`, `recipes`, `favorites`,
    `planner`, `shopping`, `dashboard`) and the page routes.
 3. **Models** – SQLAlchemy classes in `models/` map to five tables.
-4. **SQLite** – `instance/mealmate.db`; tables are created by `db.create_all()` at startup.
+4. **MySQL** – database `mealmate`; tables are created by `db.create_all()` at startup (PyMySQL driver).
 5. **Seed data** – `seed_data.py` inserts 28 recipes only when the table is empty.
 
 Diagram: `docs/architecture.svg`.
@@ -70,18 +70,33 @@ throws a readable error for non-2xx responses. Each page has its own script: `re
 (discovery + details), `favorites.js`, `planner.js`, `shopping.js`, `dashboard.js`.
 
 **Q: What happens if the server restarts?**
-Nothing is lost – the data is in the SQLite file `instance/mealmate.db`. Seeding checks
+Nothing is lost – the data is in the MySQL database `mealmate`. Seeding checks
 `Recipe.query.count() > 0` so recipes are never duplicated.
 
-**Q: Why SQLite?**
-It is a single file, needs no separate server, and is perfect for a college project and local
-demo. SQLAlchemy means switching to MySQL/PostgreSQL later is only a change of the connection URL.
+**Q: Why MySQL?**
+It is a proper relational database server (the one used in the college lab), so the project matches
+real-world deployments. SQLAlchemy keeps the code database-independent: only the connection URL in
+`.env` changes if you move to PostgreSQL.
 
 **Q: What validation and error handling do you have?**
 - Registration: username ≥ 3 chars, email regex, password ≥ 6 chars → 400 with per-field errors.
 - Meal plan: date must be `YYYY-MM-DD`, meal type must be Breakfast/Lunch/Dinner/Snacks → 400.
 - Ownership: 404 for other users' rows; 401 for missing login; 409 for conflicts; 404 for unknown recipe.
 - `app.py` has JSON error handlers for 404, 405 and 500.
+
+**Q: What is the most innovative part of your project?**
+The "Smart Kitchen" features: a pantry matcher that ranks recipes by ingredient overlap
+(`POST /api/pantry/match`), an auto-planner that fills the whole week with diet/time constraints
+and no repeats (`POST /api/smart-plan`), weekly nutrition sums parsed from each recipe
+(`GET /api/nutrition/week`) and a "you may also like" similarity score
+(`GET /api/recipes/{id}/similar`). All of them are plain Python algorithms on the project's own
+data — no external AI service needed.
+
+**Q: How does the auto-planner work?**
+For each day and meal slot it scores every recipe: rating, +3 if the recipe's category matches the
+slot, +1.5 for Lunch/Dinner flexibility, −2.5 for every time the recipe is already used that week
+and −0.5 if the same cuisine is already on that day. The highest score wins; existing meals are
+kept unless the user ticks "replace".
 
 **Q: What was the hardest part?**
 Keeping the meal planner in sync: one slot can only hold one recipe, so the planner page has to
@@ -106,4 +121,4 @@ add recipes, password reset by email, and a PostgreSQL deployment.
 8. **Shopping list** – press "Generate from meal plan", show combined ingredients, tick one item.
 9. **Dashboard** – counts updated, upcoming meals, shopping summary.
 10. **Logout** and try `/dashboard` – redirected to login (protection works).
-11. Run `python -m unittest discover -s tests -v` – 33 tests pass.
+11. Run `python -m unittest discover -s tests -v` – 47 tests pass.

@@ -1,26 +1,42 @@
-"""MealMate - Recipe Discovery and Meal Planning App.
+"""MealMate - Flask REST API.
 
-Run with:  python app.py
-Then open: http://127.0.0.1:5000
+The frontend is a separate Vite + React app in the `frontend/` folder.
+
+Run the API:      python app.py            (http://127.0.0.1:5000)
+Run the frontend: cd frontend && npm run dev   (http://localhost:5173)
+Production:       cd frontend && npm run build, then `python app.py` serves it at /
 """
 
 import os
 
-from flask import Flask, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, jsonify, request, send_from_directory
+from sqlalchemy.exc import OperationalError
 
-from config import INSTANCE_DIR, Config
+from config import BASE_DIR, Config
 from extensions import db
+
+FRONTEND_DIST = os.path.join(BASE_DIR, "frontend", "dist")
+
+
+def _database_help(error) -> str:
+    return (
+        "\n\nMealMate could not connect to the database.\n"
+        "  1. Is the MySQL service running?  (Windows: Services -> MySQL80 -> Start)\n"
+        "  2. Did you create the database?   (mysql -u root -p  then:  CREATE DATABASE mealmate "
+        "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;)\n"
+        "  3. Are DB_USER / DB_PASSWORD / DB_NAME correct in your .env file?\n"
+        f"\nOriginal error: {error}\n"
+    )
 
 
 def create_app(config_class=Config) -> Flask:
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder="static", static_url_path="/static")
     app.config.from_object(config_class)
-    os.makedirs(INSTANCE_DIR, exist_ok=True)
 
     db.init_app(app)
 
     # ------------------------------------------------------------------
-    # Blueprints (REST API)
+    # REST API blueprints
     # ------------------------------------------------------------------
     from routes.auth import auth_bp
     from routes.dashboard import dashboard_bp
@@ -28,6 +44,7 @@ def create_app(config_class=Config) -> Flask:
     from routes.planner import planner_bp
     from routes.recipes import recipes_bp
     from routes.shopping import shopping_bp
+    from routes.smart import smart_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(recipes_bp)
@@ -35,6 +52,7 @@ def create_app(config_class=Config) -> Flask:
     app.register_blueprint(planner_bp)
     app.register_blueprint(shopping_bp)
     app.register_blueprint(dashboard_bp)
+    app.register_blueprint(smart_bp)
 
     # ------------------------------------------------------------------
     # Database tables + sample recipes
@@ -43,84 +61,65 @@ def create_app(config_class=Config) -> Flask:
 
     with app.app_context():
         import models  # noqa: F401  (imports every model so create_all sees it)
-        db.create_all()
+        try:
+            db.create_all()
+        except OperationalError as exc:
+            raise RuntimeError(_database_help(exc)) from exc
         seed_recipes()
 
     # ------------------------------------------------------------------
-    # Page routes (serve the HTML templates)
+    # Health check
     # ------------------------------------------------------------------
-    def logged_in() -> bool:
-        return bool(session.get("user_id"))
-
-    @app.route("/")
-    def home():
-        return render_template("index.html", active="home")
-
-    @app.route("/login")
-    def login_page():
-        if logged_in():
-            return redirect(url_for("dashboard_page"))
-        return render_template("login.html", active="login")
-
-    @app.route("/register")
-    def register_page():
-        if logged_in():
-            return redirect(url_for("dashboard_page"))
-        return render_template("register.html", active="register")
-
-    @app.route("/dashboard")
-    def dashboard_page():
-        if not logged_in():
-            return redirect(url_for("login_page"))
-        return render_template("dashboard.html", active="dashboard")
-
-    @app.route("/recipes")
-    def recipes_page():
-        return render_template("recipes.html", active="recipes")
-
-    @app.route("/recipes/<int:recipe_id>")
-    def recipe_details_page(recipe_id):
-        return render_template("recipe_details.html", active="recipes", recipe_id=recipe_id)
-
-    @app.route("/favorites")
-    def favorites_page():
-        if not logged_in():
-            return redirect(url_for("login_page"))
-        return render_template("favorites.html", active="favorites")
-
-    @app.route("/meal-planner")
-    def meal_planner_page():
-        if not logged_in():
-            return redirect(url_for("login_page"))
-        return render_template("meal_planner.html", active="planner")
-
-    @app.route("/shopping-list")
-    def shopping_list_page():
-        if not logged_in():
-            return redirect(url_for("login_page"))
-        return render_template("shopping_list.html", active="shopping")
+    @app.route("/api/health", methods=["GET"])
+    def health():
+        return jsonify(
+            {
+                "status": "ok",
+                "database": db.engine.url.render_as_string(hide_password=True),
+            }
+        ), 200
 
     # ------------------------------------------------------------------
-    # Error handlers
+    # Serve the built React app (after `npm run build`)
+    # ------------------------------------------------------------------
+    @app.route("/", defaults={"path": ""})
+    @app.route("/<path:path>")
+    def serve_react(path):
+        if path.startswith("api/"):
+            return jsonify({"error": "Resource not found."}), 404
+
+        if path:
+            candidate = os.path.join(FRONTEND_DIST, path)
+            if os.path.isfile(candidate):
+                return send_from_directory(FRONTEND_DIST, path)
+
+        index_file = os.path.join(FRONTEND_DIST, "index.html")
+        if os.path.isfile(index_file):
+            return send_from_directory(FRONTEND_DIST, "index.html")
+
+        return jsonify(
+            {
+                "message": "MealMate API is running.",
+                "frontend": "not built yet - run: cd frontend && npm install && npm run dev",
+                "health": "/api/health",
+            }
+        ), 200
+
+    # ------------------------------------------------------------------
+    # Error handlers (always JSON - this is an API)
     # ------------------------------------------------------------------
     @app.errorhandler(404)
     def not_found(_error):
-        if request.path.startswith("/api/"):
-            return jsonify({"error": "Resource not found."}), 404
-        return redirect(url_for("home"))
+        return jsonify({"error": "Resource not found."}), 404
 
     @app.errorhandler(405)
     def method_not_allowed(_error):
-        if request.path.startswith("/api/"):
-            return jsonify({"error": "Method not allowed for this endpoint."}), 405
-        return redirect(url_for("home"))
+        return jsonify({"error": "Method not allowed for this endpoint."}), 405
 
     @app.errorhandler(500)
     def server_error(_error):
         db.session.rollback()
-        if request.path.startswith("/api/"):
-            return jsonify({"error": "Something went wrong on the server."}), 500
-        return render_template("index.html", active="home"), 500
+        return jsonify({"error": "Something went wrong on the server."}), 500
 
     return app
 

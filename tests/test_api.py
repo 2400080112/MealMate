@@ -63,6 +63,15 @@ class MealMateTestCase(unittest.TestCase):
         self.assertEqual(res.status_code, 400)
         self.assertIn("errors", res.get_json())
 
+    def test_session_endpoint(self):
+        res = self.client.get("/api/session")
+        self.assertEqual(res.status_code, 200)
+        self.assertIsNone(res.get_json()["user"])
+
+        self.register()
+        res = self.client.get("/api/session")
+        self.assertEqual(res.get_json()["user"]["email"], "test@example.com")
+
     def test_login_and_me(self):
         self.register()
         self.logout()
@@ -407,22 +416,130 @@ class MealMateTestCase(unittest.TestCase):
         self.assertEqual(today_cell["meal_count"], 1)
         self.assertIsNotNone(today_cell["meals"]["Dinner"])
 
-    # ---------- 8. pages ----------
-    def test_public_pages_render(self):
-        for url in ("/", "/recipes", "/recipes/1", "/login", "/register"):
-            res = self.client.get(url)
-            self.assertEqual(res.status_code, 200, url)
+    # ---------- 8. API plumbing (the frontend is a separate React app) ----------
+    def test_root_answers_with_api_info_or_the_built_react_app(self):
+        res = self.client.get("/")
+        self.assertEqual(res.status_code, 200)
+        self.assertTrue(res.is_json or b'id="root"' in res.data)
 
-    def test_protected_pages_redirect_to_login(self):
-        for url in ("/dashboard", "/favorites", "/meal-planner", "/shopping-list"):
-            res = self.client.get(url)
-            self.assertEqual(res.status_code, 302, url)
-            self.assertIn("/login", res.headers["Location"])
+    def test_health_endpoint(self):
+        res = self.client.get("/api/health")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.get_json()["status"], "ok")
 
-    def test_protected_pages_open_when_logged_in(self):
+    def test_unknown_api_path_returns_json_404(self):
+        res = self.client.get("/api/does-not-exist")
+        self.assertEqual(res.status_code, 404)
+        self.assertIn("error", res.get_json())
+
+    def test_wrong_method_returns_json_405(self):
+        res = self.client.delete("/api/recipes")
+        self.assertEqual(res.status_code, 405)
+        self.assertIn("error", res.get_json())
+
+    def test_static_recipe_image_is_served(self):
+        res = self.client.get("/static/images/masala-dosa.svg")
+        self.assertEqual(res.status_code, 200)
+        self.assertIn(b"svg", res.data[:200])
+
+
+    # ---------- 9. Smart Kitchen ----------
+    def test_similar_recipes(self):
+        res = self.client.get("/api/recipes/1/similar")
+        self.assertEqual(res.status_code, 200)
+        recipes = res.get_json()["recipes"]
+        self.assertGreater(len(recipes), 0)
+        self.assertLessEqual(len(recipes), 4)
+        self.assertNotIn(1, [r["id"] for r in recipes])
+        self.assertIn("shared_ingredients", recipes[0])
+
+    def test_similar_recipes_unknown(self):
+        self.assertEqual(self.client.get("/api/recipes/99999/similar").status_code, 404)
+
+    def test_pantry_match(self):
+        res = self.client.post("/api/pantry/match", json={"ingredients": "onion, tomato, rice"})
+        self.assertEqual(res.status_code, 200)
+        data = res.get_json()
+        self.assertGreater(data["total"], 0)
+
+        first = data["recipes"][0]
+        self.assertGreaterEqual(first["match_percent"], 25)
+        self.assertGreaterEqual(len(first["matched"]), 2)
+
+        percents = [r["match_percent"] for r in data["recipes"]]
+        self.assertEqual(percents, sorted(percents, reverse=True))
+
+        titles = [r["title"] for r in data["recipes"]]
+        self.assertIn("Dal Tadka", titles)  # uses onion + tomato
+
+    def test_pantry_match_validation(self):
+        res = self.client.post("/api/pantry/match", json={"ingredients": []})
+        self.assertEqual(res.status_code, 400)
+
+    def test_smart_plan_fills_week(self):
         self.register()
-        for url in ("/dashboard", "/favorites", "/meal-planner", "/shopping-list"):
-            self.assertEqual(self.client.get(url).status_code, 200, url)
+        res = self.client.post("/api/smart-plan", json={"start_date": "2026-03-02"})
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.get_json()["filled"], 28)  # 7 days x 4 meals
+
+        week = self.client.get("/api/meal-plans/week?start=2026-03-02").get_json()
+        counts = [sum(1 for meal in d["meals"].values() if meal) for d in week["days"]]
+        self.assertEqual(counts, [4, 4, 4, 4, 4, 4, 4])
+
+        breakfasts = [d["meals"]["Breakfast"]["recipe"]["category"] for d in week["days"]]
+        self.assertTrue(any(c == "Breakfast" for c in breakfasts))
+
+    def test_smart_plan_keeps_existing_meals(self):
+        self.register()
+        recipe_id = self.client.get("/api/recipes?per_page=1").get_json()["recipes"][0]["id"]
+        self.client.post("/api/meal-plans", json={
+            "recipe_id": recipe_id, "meal_date": "2026-03-02", "meal_type": "Lunch"
+        })
+
+        res = self.client.post("/api/smart-plan", json={"start_date": "2026-03-02"})
+        self.assertEqual(res.get_json()["kept"], 1)
+        self.assertEqual(res.get_json()["filled"], 27)
+
+        week = self.client.get("/api/meal-plans/week?start=2026-03-02").get_json()
+        self.assertEqual(week["days"][0]["meals"]["Lunch"]["recipe"]["id"], recipe_id)
+
+    def test_smart_plan_respects_diet_and_time(self):
+        self.register()
+        self.client.post("/api/smart-plan", json={
+            "start_date": "2026-03-02", "diet": "Vegetarian", "max_time": 30
+        })
+        plans = self.client.get("/api/meal-plans?start=2026-03-02&end=2026-03-08").get_json()["meal_plans"]
+        self.assertGreater(len(plans), 0)
+        for plan in plans:
+            self.assertEqual(plan["recipe"]["diet"], "Vegetarian")
+            self.assertLessEqual(plan["recipe"]["total_time"], 30)
+
+    def test_smart_plan_requires_login(self):
+        self.assertEqual(self.client.post("/api/smart-plan", json={}).status_code, 401)
+
+    def test_nutrition_week(self):
+        self.register()
+        self.client.post("/api/smart-plan", json={"start_date": "2026-03-02"})
+        data = self.client.get("/api/nutrition/week?start=2026-03-02").get_json()
+        self.assertEqual(len(data["days"]), 7)
+        self.assertGreater(data["days"][0]["calories"], 0)
+        self.assertGreater(data["average"]["calories"], 0)
+        self.assertEqual(len(data["totals"]), 4)
+
+    def test_add_recipe_ingredients_to_shopping_list(self):
+        self.register()
+        res = self.client.post("/api/shopping-list/recipe/1", json={})
+        self.assertEqual(res.status_code, 200)
+        self.assertGreater(res.get_json()["added"], 0)
+        # calling again adds nothing new
+        self.assertEqual(self.client.post("/api/shopping-list/recipe/1", json={}).get_json()["added"], 0)
+
+    def test_add_only_missing_ingredients(self):
+        self.register()
+        res = self.client.post("/api/shopping-list/recipe/1", json={"only": ["Salt"]})
+        self.assertEqual(res.get_json()["added"], 1)
+        items = self.client.get("/api/shopping-list").get_json()["items"]
+        self.assertEqual([i["ingredient_name"] for i in items], ["Salt"])
 
 
 if __name__ == "__main__":

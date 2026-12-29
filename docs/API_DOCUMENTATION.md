@@ -238,20 +238,107 @@ The list of the logged-in user only — other users' items are never touched.
 
 ---
 
-## 7. Page routes (HTML, not JSON)
+## 7. Frontend routes (React Router, not API)
 
-| Route | Template | Access |
-|-------|----------|--------|
-| `/` | index.html | public |
-| `/login`, `/register` | login.html, register.html | public (redirect to /dashboard if already logged in) |
-| `/recipes` | recipes.html | public |
-| `/recipes/<id>` | recipe_details.html | public |
-| `/dashboard` | dashboard.html | login required |
-| `/favorites` | favorites.html | login required |
-| `/meal-planner` | meal_planner.html | login required |
-| `/shopping-list` | shopping_list.html | login required |
+The UI is a Vite + React single-page app in `frontend/`. Flask serves the built files at `/`
+(after `npm run build`) and Vite serves them on port 5173 during development (proxy `/api` → 5000).
+The routes below live in the browser, so they all return the same `index.html`:
 
-Protected pages redirect to `/login`; protected APIs return `401` JSON.
+| Route | Page component | Access |
+|-------|----------------|--------|
+| `/` | Home | public |
+| `/login`, `/register` | Login, Register | public (redirect to /dashboard when logged in) |
+| `/recipes` | Recipes (search + filters) | public |
+| `/recipes/:id` | RecipeDetails | public |
+| `/smart` | SmartKitchen (cook from what you have) | public (adding to a list needs login) |
+| `/favorites` | Favorites | login required |
+| `/meal-planner` | MealPlanner | login required |
+| `/shopping-list` | ShoppingList | login required |
+| `/dashboard` | Dashboard | login required |
+
+Protected pages are wrapped by `<ProtectedRoute>` — it asks `GET /api/session` and redirects to
+`/login` when nobody is signed in. Every protected API still answers `401` JSON on its own.
+
+---
+
+## 7b. Session + health helpers
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| GET | `/api/session` | Public: `{"user": {...}}` or `{"user": null}` — used by the React app on load (no 401 noise) |
+| GET | `/api/health` | `{"status": "ok", "database": "mysql+pymysql://root@localhost:3306/mealmate"}` |
+
+---
+
+## 7c. Smart Kitchen endpoints
+
+### GET /api/recipes/{id}/similar
+
+"You may also like": up to 4 recipes ranked by ingredient overlap (Jaccard similarity) plus the
+same cuisine. `404` when the recipe does not exist.
+
+```json
+{ "recipes": [ { "id": 12, "title": "Palak Paneer", "shared_ingredients": 3, ... } ] }
+```
+
+### POST /api/pantry/match
+
+Body: `{"ingredients": "onion, tomato, rice"}` (a string or a list).
+Matching is case-insensitive and partial (`onion` matches `Red onion`).
+
+```json
+{
+  "pantry": ["onion", "tomato", "rice"],
+  "total": 21,
+  "recipes": [
+    { "id": 14, "title": "Rajma Chawal", "match_percent": 30,
+      "matched": ["Onion", "Tomato", "Rice"],
+      "missing": [{"name": "Kidney beans", "amount": 1, "unit": "cup"}, ...] }
+  ]
+}
+```
+
+`400 {"error": "Please enter at least one ingredient you have."}` when the list is empty.
+
+### POST /api/smart-plan  *(login required)*
+
+Fills the week automatically. Body (all optional):
+
+```json
+{ "start_date": "2026-03-02", "diet": "Vegetarian", "max_time": 45, "replace": false }
+```
+
+The algorithm scores every candidate recipe: rating + 3 when the recipe's category matches the
+meal slot + 1.5 for Lunch/Dinner flexibility − 2.5 per time the recipe is already used this week
+− 0.5 when the same cuisine is already planned that day. It never overwrites an existing meal
+unless `replace: true`.
+
+```json
+{ "message": "Smart plan filled 26 meal slot(s). 2 existing meal(s) kept.",
+  "filled": 26, "kept": 2, "start": "2025-12-29" }
+```
+
+`400` when no recipe matches the preferences.
+
+### GET /api/nutrition/week?start=YYYY-MM-DD  *(login required)*
+
+Adds up the nutrition of every planned recipe per day (values are per serving).
+
+```json
+{
+  "start": "2025-12-29", "end": "2026-01-04",
+  "days": [ { "date": "2025-12-29", "day_name": "Monday", "meals": 4,
+              "calories": 1690, "protein": 62.5, "carbs": 210.0, "fat": 48.0 } ],
+  "totals": { "calories": 9070, "protein": 340.5, "carbs": 1180.0, "fat": 270.0 },
+  "average": { "calories": 1295.7, "protein": 48.6, "carbs": 168.6, "fat": 38.6 }
+}
+```
+
+### POST /api/shopping-list/recipe/{recipe_id}  *(login required)*
+
+Adds a recipe's ingredients to the shopping list, skipping the ones already there.
+Body `{"only": ["Salt", "Oil"]}` adds just those (used by the "Add missing" button on the
+Smart Kitchen page). Response: `{"message": "Added 6 ingredient(s) ...", "added": 6}`.
 
 ---
 

@@ -8,8 +8,8 @@ Everything you need for the academic presentation and the report. Read this befo
 ## 1. Abstract
 
 MealMate is a full-stack web application that brings recipe discovery, weekly meal planning and
-grocery shopping into one place. Built with Python Flask on the backend, SQLite with SQLAlchemy
-for storage, and HTML, CSS, JavaScript and Bootstrap 5 on the frontend, it lets a user register,
+grocery shopping into one place. Built with a Python Flask REST API and SQLAlchemy on MySQL, and a React 18 + Vite
+single-page frontend, it lets a user register,
 search and filter a catalogue of 28 recipes, read complete recipes with ingredients and
 step-by-step instructions, save favourites, plan breakfast, lunch, dinner and snacks for all seven
 days of the week, and then generate a combined grocery shopping list from that plan. Every record
@@ -50,7 +50,7 @@ shopping list.
 
 | | Existing system (recipe websites / apps) | Proposed system (MealMate) |
 |---|---|---|
-| Data | Static pages, no user data | SQLite database with 5 related tables |
+| Data | Static pages, no user data | MySQL database with 5 related tables (SQLAlchemy ORM) |
 | Search | Keyword search only | Name / ingredient / cuisine search + 6 filters |
 | Personalisation | None | Per-user favourites, meal plans, shopping list |
 | Weekly planning | Not available | 7 days × Breakfast / Lunch / Dinner / Snacks |
@@ -73,13 +73,31 @@ shopping list.
 
 ---
 
+## 5b. Innovative features ("Smart Kitchen")
+
+Four features go beyond a normal CRUD project — all computed from the app's own data, no AI key
+needed:
+
+1. **Cook from what you have (pantry matcher)** – the user types the ingredients in the kitchen and
+   MealMate ranks every recipe by match percentage, shows what is missing, and can push *only the
+   missing items* into the shopping list (`POST /api/pantry/match`,
+   `POST /api/shopping-list/recipe/{id}` with `only`).
+2. **Auto-plan my week** – one click fills all 28 slots: it respects diet and a time limit, prefers
+   breakfast recipes for breakfast, avoids repeating a dish and never overwrites a meal the user
+   already chose (`POST /api/smart-plan`).
+3. **Weekly nutrition insights** – calories, protein, carbs and fat are parsed from each recipe and
+   summed per day; the planner shows kcal per day and the dashboard draws the week
+   (`GET /api/nutrition/week`).
+4. **"You may also like"** – a Jaccard similarity over ingredient sets plus a cuisine bonus
+   suggests four similar recipes on every recipe page (`GET /api/recipes/{id}/similar`).
+
 ## 6. Advantages
 
 - One place for discovery → planning → shopping.
 - Real database with relationships and constraints — data survives restarts.
 - Private per-user data; passwords are hashed, never stored in plain text.
 - Combined shopping list saves money and avoids duplicate purchases.
-- Fast and light: SQLite needs no separate server; the whole app runs with one command.
+- Modern stack: Flask REST API + React (Vite) SPA + MySQL — the same shape as a real product.
 - Responsive Bootstrap 5 UI that works on desktop, tablet and mobile.
 - Clean structure (models / routes / templates / static) that is easy to extend.
 - 33 automated tests plus a browser walkthrough give confidence in the features.
@@ -92,7 +110,7 @@ shopping list.
 - One recipe per meal slot per day is enforced by a unique constraint.
 - Shopping list combines only quantities with the same unit (2 tsp and 100 g stay separate).
 - No password reset by email and no email verification.
-- Single-user local setup — SQLite is not meant for many concurrent writers.
+- It is a local setup: MySQL must be running and the database created once by hand.
 - Bootstrap CSS/icons are loaded from a CDN, so the first load needs internet.
 - No admin panel to add recipes (recipes come from `seed_data.py`).
 
@@ -115,7 +133,7 @@ shopping list.
 
 MealMate meets its objective: a beginner-friendly, genuinely functional full-stack application
 that connects recipe discovery, weekly meal planning and grocery shopping in one database-backed
-system. Every page talks to the Flask REST API, every feature is stored in SQLite per user, and
+system. Every page talks to the Flask REST API, every feature is stored in MySQL per user, and
 the whole project is covered by automated tests and documented for demonstration. The design is
 simple enough to explain in a viva and structured enough to be extended with features like
 ratings, unit conversion or deployment.
@@ -126,7 +144,7 @@ ratings, unit conversion or deployment.
 
 **1. What is the architecture of your project?**
 A three-tier architecture: the browser (HTML + Bootstrap + JavaScript with Fetch API), the Flask
-backend (page routes + REST API blueprints), and SQLite through SQLAlchemy ORM. The browser
+backend (REST API blueprints), and MySQL through SQLAlchemy ORM. The React app in the browser
 never touches the database directly — it only calls the API.
 
 **2. Why did you choose Flask over Django?**
@@ -166,7 +184,7 @@ As JSON text inside the `recipes` table. The `Recipe` model has helper methods
 before sending them to the frontend.
 
 **9. What happens if the server restarts? Do you lose data?**
-No. Everything is in the SQLite file `instance/mealmate.db`. On startup `db.create_all()` keeps
+No. Everything is in the MySQL database `mealmate`. On startup `db.create_all()` keeps
 existing tables, and `seed_recipes()` inserts recipes only when the table is empty.
 
 **10. How does the frontend update without a page reload?**
@@ -175,7 +193,7 @@ errors; each page script (`recipes.js`, `planner.js`, `shopping.js`, `dashboard.
 the part of the page that changed and shows a Bootstrap toast for success or failure.
 
 **11. How did you test the project?**
-33 automated `unittest` tests against a temporary database (authentication, filters, favourites,
+47 automated `unittest` tests against a temporary database (authentication, filters, favourites,
 planner CRUD, shopping generation, dashboard, user isolation, page protection) plus a manual
 browser walkthrough of all 9 pages at desktop and mobile sizes, checking the console for errors.
 

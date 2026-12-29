@@ -71,6 +71,14 @@ def logout():
     return jsonify({"message": "Logged out successfully."}), 200
 
 
+@auth_bp.route("/session", methods=["GET"])
+def session_info():
+    """Public: tells the frontend who is logged in (200 with user = null when nobody is)."""
+    user_id = session.get("user_id")
+    user = db.session.get(User, user_id) if user_id else None
+    return jsonify({"user": user.to_dict() if user else None}), 200
+
+
 @auth_bp.route("/me", methods=["GET"])
 @login_required
 def me():

@@ -5,9 +5,16 @@ venv/
 .venv/
 env/
 
-# Database (created automatically on first run)
+# Secrets
+.env
+
+# Database (MySQL now; the SQLite file is only used by the tests)
 instance/*.db
-instance/*.sqlite3
+
+# Node / React
+node_modules/
+frontend/dist/
+npm-debug.log*
 
 # Editors / OS
 .vscode/

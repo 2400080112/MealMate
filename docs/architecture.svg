@@ -18,7 +18,7 @@
 
   <rect width="920" height="790" fill="#fbf9f3"/>
   <text x="460" y="40" text-anchor="middle" class="t title">MealMate – System Architecture</text>
-  <text x="460" y="62" text-anchor="middle" class="t sub">Flask · REST APIs · SQLAlchemy ORM · SQLite · Bootstrap 5</text>
+  <text x="460" y="62" text-anchor="middle" class="t sub">React + Vite · Flask REST API · SQLAlchemy ORM · MySQL</text>
 
   <!-- USER -->
   <rect x="350" y="78" width="220" height="46" rx="23" fill="#fff1e2" stroke="#f5c99a" stroke-width="1.5"/>
@@ -28,13 +28,13 @@
 
   <!-- BROWSER -->
   <rect x="70" y="162" width="780" height="104" rx="16" fill="#ffffff" stroke="#d8e9d6" stroke-width="1.5"/>
-  <text x="92" y="190" class="t h">FRONTEND – BROWSER (client)</text>
+  <text x="92" y="190" class="t h">FRONTEND – REACT SPA (Vite, in the browser)</text>
   <rect x="90" y="204" width="238" height="34" rx="10" fill="#eef7ea"/>
-  <text x="209" y="226" text-anchor="middle" class="t chip">HTML5 templates (Jinja2)</text>
+  <text x="209" y="226" text-anchor="middle" class="t chip">React 18 + React Router</text>
   <rect x="342" y="204" width="196" height="34" rx="10" fill="#eef7ea"/>
-  <text x="440" y="226" text-anchor="middle" class="t chip">CSS3 + Bootstrap 5</text>
+  <text x="440" y="226" text-anchor="middle" class="t chip">Bootstrap 5 + CSS3</text>
   <rect x="552" y="204" width="262" height="34" rx="10" fill="#eef7ea"/>
-  <text x="683" y="226" text-anchor="middle" class="t chip">JavaScript + Fetch API</text>
+  <text x="683" y="226" text-anchor="middle" class="t chip">Fetch API (JSON)</text>
   <text x="92" y="256" class="t s">Pages: Home · Recipes · Recipe details · Favorites · Meal planner · Shopping list · Dashboard · Login · Register</text>
 
   <!-- ARROW 1 -->
@@ -43,8 +43,8 @@
 
   <!-- FLASK -->
   <rect x="70" y="314" width="780" height="196" rx="16" fill="#f2f9f1" stroke="#bcd9b9" stroke-width="1.5"/>
-  <text x="92" y="342" class="t h">FLASK BACKEND  (app.py · config.py)</text>
-  <text x="92" y="364" class="t b">Page routes → render_template()</text>
+  <text x="92" y="342" class="t h">FLASK REST API  (app.py · config.py)</text>
+  <text x="92" y="364" class="t b">Serves frontend/dist (production)</text>
   <text x="330" y="364" class="t b">REST API blueprints → JSON (routes/)</text>
 
   <rect x="90"  y="378" width="110" height="34" rx="10" fill="#ffffff" stroke="#bcd9b9"/>
@@ -71,7 +71,7 @@
 
   <!-- SQLITE -->
   <rect x="70" y="556" width="780" height="152" rx="16" fill="#fffdf5" stroke="#f0dfb8" stroke-width="1.5"/>
-  <text x="92" y="584" class="t h">SQLITE DATABASE  (instance/mealmate.db)</text>
+  <text x="92" y="584" class="t h">MYSQL DATABASE  (schema: mealmate)</text>
 
   <rect x="90"  y="598" width="120" height="34" rx="10" fill="#ffffff" stroke="#f0dfb8"/>
   <text x="150" y="620" text-anchor="middle" class="t chip">users</text>
@@ -86,10 +86,10 @@
 
   <text x="92" y="658" class="t s">Foreign keys: favorites.user_id → users.id · meal_plans.user_id → users.id · recipe_id → recipes.id</text>
   <text x="92" y="680" class="t s">Unique rules: favorites(user_id, recipe_id) · meal_plans(user_id, meal_date, meal_type)</text>
-  <text x="92" y="700" class="t s">Tables are created automatically by db.create_all() on the first run</text>
+  <text x="92" y="700" class="t s">Tables are created by db.create_all() on the first run (PyMySQL driver)</text>
 
   <!-- SEED -->
   <rect x="70" y="722" width="780" height="46" rx="12" fill="#ffffff" stroke="#d8e9d6" stroke-dasharray="6 5"/>
   <text x="460" y="741" text-anchor="middle" class="t s">seed_data.py → 28 sample recipes inserted once, when the recipes table is empty</text>
-  <text x="460" y="759" text-anchor="middle" class="t s">Data flow: click → fetch() → Flask route → SQLAlchemy query → SQLite → JSON → JavaScript renders the page</text>
+  <text x="460" y="759" text-anchor="middle" class="t s">Data flow: click → fetch() → Flask route → SQLAlchemy query → MySQL → JSON → React re-renders</text>
 </svg>
