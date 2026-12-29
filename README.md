@@ -321,6 +321,25 @@ You can also build a jar: `mvn clean package` → `java -jar target/mealmate-1.0
 
 ---
 
+## 11b. Deploying on Vercel (container)
+
+Vercel can run the whole app from the `Dockerfile.vercel` at the project root (Spring Boot jar +
+the built React app, both in one container; the server listens on `$PORT`, which
+`application.properties` already reads).
+
+1. Create a MySQL database somewhere reachable from the internet (Vercel Marketplace, Railway,
+   Clever Cloud or db4free.net) and note host, port, database, user, password.
+2. On vercel.com → **Add New → Project** → import the GitHub repo `MealMate`.
+   Vercel detects the container (`Dockerfile.vercel`) — if it asks for a framework, choose **Container**.
+3. Add the environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+   (and `PORT` is set by Vercel automatically).
+4. Deploy. The URL looks like `https://mealmate-xxxx.vercel.app`.
+
+> The container runtime on Vercel is in beta: the container scales to zero and starts on the first
+> request, and it needs an **external** MySQL (the container filesystem is not persistent).
+
+---
+
 ## 12. Testing
 
 ```powershell
