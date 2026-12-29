@@ -57,7 +57,7 @@ export default function Footer() {
         </div>
         <hr className="mm-footer-line" />
         <p className="mm-footer-copy mb-0">
-          © 2026 MealMate · Flask REST API + React (Vite) + MySQL
+          © 2026 MealMate · Spring Boot REST API + React (Vite) + MySQL
         </p>
       </div>
     </footer>
