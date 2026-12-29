@@ -9,6 +9,8 @@ Users discover recipes, search and filter them, read full recipe details, save f
 7-day meal plan (breakfast / lunch / dinner / snacks) and generate a combined grocery shopping list
 from that plan.
 
+> **Live demo:** https://mealmate-production-f9406689.up.railway.app  (Railway · Spring Boot + MySQL + React)
+
 > Backend: `mvn spring-boot:run` → http://127.0.0.1:8080
 > Frontend: `cd frontend && npm run dev` → http://localhost:5173
 
