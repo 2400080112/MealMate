@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · MealMate{% endblock %}
+
+{% block content %}
+<section class="mm-page-head mm-dashboard-head">
+  <div class="container">
+    <h1 id="welcomeText">Welcome back</h1>
+    <p id="todayLine">Here is everything happening in your kitchen this week.</p>
+  </div>
+</section>
+
+<section class="container mm-section pt-4">
+  <!-- STAT CARDS -->
+  <div class="row g-4">
+    <div class="col-6 col-lg-3">
+      <div class="mm-stat-card">
+        <div class="mm-stat-icon mm-stat-green"><i class="bi bi-journal-richtext"></i></div>
+        <div>
+          <div class="mm-stat-value" id="statRecipes">-</div>
+          <div class="mm-stat-label">Available recipes</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="mm-stat-card">
+        <div class="mm-stat-icon mm-stat-orange"><i class="bi bi-heart-fill"></i></div>
+        <div>
+          <div class="mm-stat-value" id="statFavorites">-</div>
+          <div class="mm-stat-label">Favorite recipes</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="mm-stat-card">
+        <div class="mm-stat-icon mm-stat-blue"><i class="bi bi-calendar2-check"></i></div>
+        <div>
+          <div class="mm-stat-value" id="statPlanned">-</div>
+          <div class="mm-stat-label">Planned meals</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="mm-stat-card">
+        <div class="mm-stat-icon mm-stat-cream"><i class="bi bi-basket"></i></div>
+        <div>
+          <div class="mm-stat-value" id="statShopping">-</div>
+          <div class="mm-stat-label">Items to buy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TODAY + THIS WEEK -->
+  <div class="row g-4 mt-1">
+    <div class="col-lg-4">
+      <div class="mm-card h-100">
+        <div class="mm-card-head">
+          <h5 class="mb-0"><i class="bi bi-sun"></i> Today's meals</h5>
+          <span class="mm-muted small" id="todayDate"></span>
+        </div>
+        <div id="todayMeals" class="mm-today-list"></div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="mm-card h-100">
+        <div class="mm-card-head">
+          <h5 class="mb-0"><i class="bi bi-calendar2-week"></i> This week at a glance</h5>
+          <a href="{{ url_for('meal_planner_page') }}" class="btn btn-sm mm-btn-outline">Open planner</a>
+        </div>
+        <div class="mm-week-strip" id="weekStrip"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <!-- UPCOMING MEALS -->
+    <div class="col-lg-7">
+      <div class="mm-card">
+        <div class="mm-card-head">
+          <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Upcoming meals</h5>
+          <a href="{{ url_for('meal_planner_page') }}" class="btn btn-sm mm-btn-outline">Open planner</a>
+        </div>
+        <div id="upcomingMeals"></div>
+      </div>
+    </div>
+
+    <!-- SHOPPING SUMMARY + QUICK NAVIGATION -->
+    <div class="col-lg-5">
+      <div class="mm-card">
+        <div class="mm-card-head">
+          <h5 class="mb-0"><i class="bi bi-basket"></i> Shopping list</h5>
+          <a href="{{ url_for('shopping_list_page') }}" class="btn btn-sm mm-btn-outline">Open list</a>
+        </div>
+        <p class="mm-muted small mb-3" id="shoppingSummaryText">Loading...</p>
+        <ul class="mm-mini-list" id="shoppingPreview"></ul>
+      </div>
+
+      <div class="mm-card mt-4">
+        <h5><i class="bi bi-lightning-charge"></i> Quick navigation</h5>
+        <div class="mm-quick-links">
+          <a href="{{ url_for('recipes_page') }}" class="mm-quick-link"><i class="bi bi-search"></i> Discover recipes</a>
+          <a href="{{ url_for('favorites_page') }}" class="mm-quick-link"><i class="bi bi-heart"></i> My favorites</a>
+          <a href="{{ url_for('meal_planner_page') }}" class="mm-quick-link"><i class="bi bi-calendar2-week"></i> Weekly meal planner</a>
+          <a href="{{ url_for('shopping_list_page') }}" class="mm-quick-link"><i class="bi bi-basket"></i> Shopping list</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECENT FAVORITES -->
+  <div class="mt-4">
+    <div class="mm-section-head mm-section-head-row">
+      <div>
+        <h3 class="mb-1">Recently saved recipes</h3>
+        <p class="mb-0">Your latest favorites.</p>
+      </div>
+      <a href="{{ url_for('favorites_page') }}" class="btn btn-sm mm-btn-outline">View all</a>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="recentFavorites"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

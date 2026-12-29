@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Vegetable Pulao">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf6e3"/>
+      <stop offset="100%" stop-color="#f6e7c1"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1efe8"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="690" cy="90" r="120" fill="#ffffff" opacity="0.35"/>
+  <circle cx="110" cy="520" r="150" fill="#ffffff" opacity="0.3"/>
+  <ellipse cx="400" cy="282" rx="215" ry="150" fill="#3b2f2a" opacity="0.12"/>
+  <ellipse cx="400" cy="265" rx="205" ry="140" fill="url(#plate)"/>
+  <ellipse cx="400" cy="265" rx="160" ry="100" fill="#f6e7c1" opacity="0.9"/>
+    <circle cx="434" cy="272" r="33" fill="#b5651d" opacity="0.98"/>
+  <circle cx="373" cy="267" r="42" fill="#e8a33d" opacity="0.95"/>
+  <circle cx="456" cy="268" r="31" fill="#c0562b" opacity="0.93"/>
+  <circle cx="443" cy="231" r="40" fill="#c0562b" opacity="0.94"/>
+  <circle cx="414" cy="294" r="37" fill="#7a9e3f" opacity="0.96"/>
+  <circle cx="391" cy="283" r="30" fill="#e8a33d" opacity="0.96"/>
+  <circle cx="376" cy="288" r="43" fill="#c0562b" opacity="0.89"/>
+  <circle cx="363" cy="255" r="36" fill="#f4d06f" opacity="0.92"/>
+  <circle cx="380" cy="226" r="33" fill="#f4d06f" opacity="0.86"/>
+  <ellipse cx="410" cy="294" rx="49" ry="28" fill="#c0562b" opacity="0.75"/>
+  <ellipse cx="351" cy="255" rx="50" ry="25" fill="#f4d06f" opacity="0.75"/>
+  <ellipse cx="318" cy="205" rx="26" ry="12" fill="#5f9b3c" transform="rotate(-28 318 205)"/>
+  <ellipse cx="482" cy="330" rx="24" ry="11" fill="#5f9b3c" transform="rotate(22 482 330)" opacity="0.9"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#22382a">Vegetable Pulao</text>
+  <text x="400" y="556" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#6b7b6f">North Indian &#183; Lunch</text>
+</svg>

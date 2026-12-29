@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Shopping List · MealMate{% endblock %}
+
+{% block content %}
+<section class="mm-page-head">
+  <div class="container">
+    <h1>Grocery shopping list</h1>
+    <p>Generate a combined list from your weekly meal plan, then tick items off as you shop.</p>
+  </div>
+</section>
+
+<section class="container mm-section pt-4">
+  <div class="row g-4">
+    <!-- LEFT: list -->
+    <div class="col-lg-8">
+      <div class="mm-card">
+        <div class="mm-card-head">
+          <h5 class="mb-0"><i class="bi bi-basket2"></i> My list</h5>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-sm mm-btn-primary" id="generateBtn" type="button">
+              <i class="bi bi-arrow-repeat"></i> Generate from meal plan
+            </button>
+            <button class="btn btn-sm mm-btn-outline-danger" id="clearListBtn" type="button">
+              <i class="bi bi-trash3"></i> Clear list
+            </button>
+          </div>
+        </div>
+
+        <div class="mm-progress-wrap" id="progressWrap">
+          <div class="d-flex justify-content-between small mm-muted mb-1">
+            <span id="progressText">0 of 0 items purchased</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress mm-progress">
+            <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="shoppingList" class="mm-shopping-list"></div>
+
+        <div class="mm-empty d-none" id="shoppingEmpty">
+          <i class="bi bi-basket"></i>
+          <h5>Your shopping list is empty</h5>
+          <p class="mm-muted">Plan some meals, then press "Generate from meal plan".</p>
+          <a href="{{ url_for('meal_planner_page') }}" class="btn mm-btn-primary">Open meal planner</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: add item -->
+    <div class="col-lg-4">
+      <div class="mm-card">
+        <h5><i class="bi bi-plus-circle"></i> Add an item</h5>
+        <p class="mm-muted small">Add anything extra you need to buy.</p>
+        <form id="addItemForm">
+          <div class="mb-3">
+            <label class="form-label" for="itemName">Ingredient</label>
+            <input type="text" class="form-control mm-input" id="itemName" placeholder="e.g. Basmati rice" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="itemQty">Quantity</label>
+            <input type="text" class="form-control mm-input" id="itemQty" placeholder="e.g. 2 kg">
+          </div>
+          <button type="submit" class="btn mm-btn-primary w-100">Add to list</button>
+        </form>
+      </div>
+
+      <div class="mm-card mt-4">
+        <h6><i class="bi bi-info-circle"></i> How the list is built</h6>
+        <ul class="mm-tips">
+          <li>Every recipe in your meal plan is read.</li>
+          <li>Same ingredients with the same unit are added together (2 cups + 1 cup = 3 cups).</li>
+          <li>Different units stay separate (2 tsp and 100 g are never mixed).</li>
+          <li>Already purchased items keep their tick when you refresh the list.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/shopping.js') }}"></script>
+{% endblock %}

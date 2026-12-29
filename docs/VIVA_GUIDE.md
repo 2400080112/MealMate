@@ -1,0 +1,109 @@
+# MealMate – Viva / Presentation Guide
+
+Short, confident answers for the most likely questions. Read this once before the demo.
+
+---
+
+## 1. Project in one minute
+
+> "MealMate is a full-stack recipe discovery and meal planning web app. The frontend is HTML,
+> CSS and JavaScript with Bootstrap 5. The backend is Flask with a REST API. Data is stored in
+> SQLite through SQLAlchemy. A user registers, browses and filters 28 recipes, saves favourites,
+> plans meals for all seven days across breakfast, lunch, dinner and snacks, and then generates a
+> combined grocery shopping list from that plan. Every user has their own data because every
+> table is linked to the logged-in user's id."
+
+---
+
+## 2. Architecture (say it in this order)
+
+1. **Browser** – Jinja templates render the pages; JavaScript uses the Fetch API to call the JSON endpoints.
+2. **Flask** – `app.py` creates the app, registers six blueprints (`auth`, `recipes`, `favorites`,
+   `planner`, `shopping`, `dashboard`) and the page routes.
+3. **Models** – SQLAlchemy classes in `models/` map to five tables.
+4. **SQLite** – `instance/mealmate.db`; tables are created by `db.create_all()` at startup.
+5. **Seed data** – `seed_data.py` inserts 28 recipes only when the table is empty.
+
+Diagram: `docs/architecture.svg`.
+
+---
+
+## 3. Likely questions and answers
+
+**Q: How is authentication done?**
+Flask sessions. On login the user id (and username) is stored in `session`, which is a signed
+cookie. `login_required` (in `routes/helpers.py`) checks `session.get("user_id")`, loads the user
+and returns `401` JSON for APIs if the user is missing. Passwords are hashed with
+`werkzeug.security.generate_password_hash` – the plain password is never stored.
+
+**Q: How do you stop duplicate accounts / favourites / meal slots?**
+- Duplicate email: `User.email` is `unique=True` and the route checks with `filter_by(email=...)` first → 409.
+- Duplicate favourite: `UniqueConstraint("user_id", "recipe_id")` + an explicit check → 409.
+- Duplicate meal slot: `UniqueConstraint("user_id", "meal_date", "meal_type")` + check → 409 with a helpful message.
+
+**Q: How do you keep one user's data private?**
+Every protected query filters by `user_id` taken from the session, e.g.
+`Favorite.query.filter_by(user_id=user.id)`. For single rows the query is
+`filter_by(id=plan_id, user_id=user.id)`, so another user's id returns 404 – this is tested in
+`test_user_data_is_isolated`.
+
+**Q: How does search work?**
+`GET /api/recipes?q=paneer` adds an `OR` filter with `ilike` on `title`, `description`,
+`cuisine` and the `ingredients` JSON text, so searching an ingredient like "toor dal" also works.
+Filters (`diet`, `category`, `cuisine_group`, `cuisine`, `difficulty`, `max_time`) are added as extra `AND` filters, and results
+are paginated with `offset`/`limit`.
+
+**Q: How is the shopping list generated and how are duplicates combined?**
+`POST /api/shopping-list` reads every meal plan of the user, loops through each recipe's
+ingredient list and sums amounts by `(ingredient name, unit)` in a dictionary. So two Masala Dosa
+meals give "Onion – 2 medium". Already purchased items keep their tick, and items no longer
+needed are removed.
+
+**Q: Where are ingredients, instructions and nutrition stored?**
+As JSON text in the `recipes` table (`ingredients`, `instructions`, `nutritional_information`).
+The `Recipe` model has `ingredients_list()`, `instructions_list()` and `nutrition_dict()` helpers
+that `json.loads()` them before sending to the frontend.
+
+**Q: How does the frontend talk to the backend?**
+A single helper `MM.api(url, options)` in `static/js/main.js` wraps `fetch()`, sends JSON and
+throws a readable error for non-2xx responses. Each page has its own script: `recipes.js`
+(discovery + details), `favorites.js`, `planner.js`, `shopping.js`, `dashboard.js`.
+
+**Q: What happens if the server restarts?**
+Nothing is lost – the data is in the SQLite file `instance/mealmate.db`. Seeding checks
+`Recipe.query.count() > 0` so recipes are never duplicated.
+
+**Q: Why SQLite?**
+It is a single file, needs no separate server, and is perfect for a college project and local
+demo. SQLAlchemy means switching to MySQL/PostgreSQL later is only a change of the connection URL.
+
+**Q: What validation and error handling do you have?**
+- Registration: username ≥ 3 chars, email regex, password ≥ 6 chars → 400 with per-field errors.
+- Meal plan: date must be `YYYY-MM-DD`, meal type must be Breakfast/Lunch/Dinner/Snacks → 400.
+- Ownership: 404 for other users' rows; 401 for missing login; 409 for conflicts; 404 for unknown recipe.
+- `app.py` has JSON error handlers for 404, 405 and 500.
+
+**Q: What was the hardest part?**
+Keeping the meal planner in sync: one slot can only hold one recipe, so the planner page has to
+distinguish "add" (POST) from "change" (PUT), and the backend has to reject a slot clash.
+The unique constraint makes the rule live in the database, not just in the UI.
+
+**Q: What would you add next?**
+Recipe ratings by users, a "servings multiplier" that scales the shopping list, an admin panel to
+add recipes, password reset by email, and a PostgreSQL deployment.
+
+---
+
+## 4. Demo script (5–7 minutes)
+
+1. **Home page** – show hero search, category tiles, top rated recipes.
+2. **Register** a new user → lands on the dashboard (all counts are 0).
+3. **Recipes** – search "paneer", filter Vegetarian + Dinner, sort by time.
+4. Open **Paneer Butter Masala** – show ingredients, steps, nutrition.
+5. **Add to favorites**, then **Add to meal plan** (today, Dinner).
+6. **Favorites page** – the saved recipe is there.
+7. **Meal planner** – add two more meals with the picker; show week navigation and edit/remove.
+8. **Shopping list** – press "Generate from meal plan", show combined ingredients, tick one item.
+9. **Dashboard** – counts updated, upcoming meals, shopping summary.
+10. **Logout** and try `/dashboard` – redirected to login (protection works).
+11. Run `python -m unittest discover -s tests -v` – 33 tests pass.

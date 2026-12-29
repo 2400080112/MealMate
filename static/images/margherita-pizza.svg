@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Margherita Pizza">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f4fb"/>
+      <stop offset="100%" stop-color="#dbe6f5"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1efe8"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="690" cy="90" r="120" fill="#ffffff" opacity="0.35"/>
+  <circle cx="110" cy="520" r="150" fill="#ffffff" opacity="0.3"/>
+  <ellipse cx="400" cy="282" rx="215" ry="150" fill="#3b2f2a" opacity="0.12"/>
+  <ellipse cx="400" cy="265" rx="205" ry="140" fill="url(#plate)"/>
+  <ellipse cx="400" cy="265" rx="160" ry="100" fill="#dbe6f5" opacity="0.9"/>
+    <circle cx="373" cy="271" r="26" fill="#f2e6c9" opacity="0.91"/>
+  <circle cx="366" cy="276" r="31" fill="#f2e6c9" opacity="0.98"/>
+  <circle cx="377" cy="259" r="40" fill="#7fa7d1" opacity="0.96"/>
+  <circle cx="454" cy="242" r="29" fill="#c9553d" opacity="0.94"/>
+  <circle cx="419" cy="297" r="38" fill="#7fa7d1" opacity="0.99"/>
+  <circle cx="438" cy="240" r="27" fill="#e0a33a" opacity="0.98"/>
+  <circle cx="423" cy="247" r="36" fill="#f2e6c9" opacity="0.85"/>
+  <circle cx="406" cy="264" r="33" fill="#e0a33a" opacity="0.94"/>
+  <circle cx="359" cy="295" r="26" fill="#f2e6c9" opacity="0.97"/>
+  <ellipse cx="455" cy="259" rx="58" ry="33" fill="#f2e6c9" opacity="0.75"/>
+  <ellipse cx="424" cy="276" rx="59" ry="22" fill="#3f6fa8" opacity="0.75"/>
+  <ellipse cx="318" cy="205" rx="26" ry="12" fill="#5f9b3c" transform="rotate(-28 318 205)"/>
+  <ellipse cx="482" cy="330" rx="24" ry="11" fill="#5f9b3c" transform="rotate(22 482 330)" opacity="0.9"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#22382a">Margherita Pizza</text>
+  <text x="400" y="556" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#6b7b6f">Italian &#183; Dinner</text>
+</svg>

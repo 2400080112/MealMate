@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Create account · MealMate{% endblock %}
+
+{% block content %}
+<section class="mm-auth-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="mm-auth-card">
+          <div class="mm-auth-icon"><i class="bi bi-person-plus"></i></div>
+          <h2 class="text-center">Create your account</h2>
+          <p class="text-center mm-muted mb-4">Free forever. Save recipes and plan your week.</p>
+
+          <div class="alert alert-danger d-none" id="formAlert" role="alert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input type="text" class="form-control mm-input" id="username" name="username" placeholder="At least 3 characters" required autocomplete="username">
+              <div class="invalid-feedback" id="usernameError"></div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control mm-input" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+              <div class="invalid-feedback" id="emailError"></div>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control mm-input" id="password" name="password" placeholder="At least 6 characters" required autocomplete="new-password">
+              <div class="invalid-feedback" id="passwordError"></div>
+            </div>
+            <div class="mb-4">
+              <label for="confirm" class="form-label">Confirm password</label>
+              <input type="password" class="form-control mm-input" id="confirm" name="confirm" placeholder="Type the password again" required autocomplete="new-password">
+              <div class="invalid-feedback" id="confirmError"></div>
+            </div>
+            <button type="submit" class="btn mm-btn-primary w-100 py-2" id="registerBtn">Create account</button>
+          </form>
+
+          <p class="text-center mt-4 mb-0 mm-muted">
+            Already have an account? <a href="{{ url_for('login_page') }}" class="mm-link">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function setFieldError(inputId, errorId, message) {
+    var input = document.getElementById(inputId);
+    var box = document.getElementById(errorId);
+    if (message) {
+      input.classList.add('is-invalid');
+      box.textContent = message;
+    } else {
+      input.classList.remove('is-invalid');
+      box.textContent = '';
+    }
+  }
+
+  document.getElementById('registerForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var alertBox = document.getElementById('formAlert');
+    var btn = document.getElementById('registerBtn');
+    alertBox.classList.add('d-none');
+
+    var username = document.getElementById('username').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    var confirm = document.getElementById('confirm').value;
+
+    var valid = true;
+    setFieldError('username', 'usernameError', username.length < 3 ? 'Username must be at least 3 characters.' : '');
+    if (username.length < 3) valid = false;
+
+    var emailOk = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email);
+    setFieldError('email', 'emailError', emailOk ? '' : 'Enter a valid email address.');
+    if (!emailOk) valid = false;
+
+    setFieldError('password', 'passwordError', password.length < 6 ? 'Password must be at least 6 characters.' : '');
+    if (password.length < 6) valid = false;
+
+    setFieldError('confirm', 'confirmError', password === confirm ? '' : 'Passwords do not match.');
+    if (password !== confirm) valid = false;
+
+    if (!valid) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Creating account...';
+    try {
+      await MM.api('/api/register', { method: 'POST', body: { username: username, email: email, password: password } });
+      MM.toast('Account created. Welcome to MealMate!');
+      setTimeout(function () { window.location.href = '/dashboard'; }, 600);
+    } catch (err) {
+      if (err.data && err.data.errors) {
+        Object.keys(err.data.errors).forEach(function (field) {
+          setFieldError(field, field + 'Error', err.data.errors[field]);
+        });
+      }
+      alertBox.textContent = err.message;
+      alertBox.classList.remove('d-none');
+      btn.disabled = false;
+      btn.textContent = 'Create account';
+    }
+  });
+</script>
+{% endblock %}

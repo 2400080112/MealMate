@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 790" width="920" height="790" role="img"
+     aria-label="MealMate system architecture: user, browser frontend, Flask backend with REST APIs, SQLAlchemy ORM and SQLite database">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d32"/>
+    </marker>
+    <style>
+      .t  { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+      .title { font-size: 25px; font-weight: 700; fill: #22382a; }
+      .sub   { font-size: 13px; fill: #6b7b6f; }
+      .h     { font-size: 15px; font-weight: 700; fill: #1f5a24; }
+      .b     { font-size: 13px; fill: #3c4a40; }
+      .s     { font-size: 12px; fill: #6b7b6f; }
+      .chip  { font-size: 12.5px; font-weight: 600; fill: #1f5a24; }
+      .lab   { font-size: 12.5px; fill: #2f7d32; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="920" height="790" fill="#fbf9f3"/>
+  <text x="460" y="40" text-anchor="middle" class="t title">MealMate – System Architecture</text>
+  <text x="460" y="62" text-anchor="middle" class="t sub">Flask · REST APIs · SQLAlchemy ORM · SQLite · Bootstrap 5</text>
+
+  <!-- USER -->
+  <rect x="350" y="78" width="220" height="46" rx="23" fill="#fff1e2" stroke="#f5c99a" stroke-width="1.5"/>
+  <text x="460" y="107" text-anchor="middle" class="t h">USER</text>
+  <line x1="460" y1="124" x2="460" y2="158" stroke="#2f7d32" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="472" y="146" class="t lab">opens the site · clicks · types</text>
+
+  <!-- BROWSER -->
+  <rect x="70" y="162" width="780" height="104" rx="16" fill="#ffffff" stroke="#d8e9d6" stroke-width="1.5"/>
+  <text x="92" y="190" class="t h">FRONTEND – BROWSER (client)</text>
+  <rect x="90" y="204" width="238" height="34" rx="10" fill="#eef7ea"/>
+  <text x="209" y="226" text-anchor="middle" class="t chip">HTML5 templates (Jinja2)</text>
+  <rect x="342" y="204" width="196" height="34" rx="10" fill="#eef7ea"/>
+  <text x="440" y="226" text-anchor="middle" class="t chip">CSS3 + Bootstrap 5</text>
+  <rect x="552" y="204" width="262" height="34" rx="10" fill="#eef7ea"/>
+  <text x="683" y="226" text-anchor="middle" class="t chip">JavaScript + Fetch API</text>
+  <text x="92" y="256" class="t s">Pages: Home · Recipes · Recipe details · Favorites · Meal planner · Shopping list · Dashboard · Login · Register</text>
+
+  <!-- ARROW 1 -->
+  <line x1="460" y1="266" x2="460" y2="310" stroke="#2f7d32" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="472" y="292" class="t lab">HTTP request → JSON response + session cookie</text>
+
+  <!-- FLASK -->
+  <rect x="70" y="314" width="780" height="196" rx="16" fill="#f2f9f1" stroke="#bcd9b9" stroke-width="1.5"/>
+  <text x="92" y="342" class="t h">FLASK BACKEND  (app.py · config.py)</text>
+  <text x="92" y="364" class="t b">Page routes → render_template()</text>
+  <text x="330" y="364" class="t b">REST API blueprints → JSON (routes/)</text>
+
+  <rect x="90"  y="378" width="110" height="34" rx="10" fill="#ffffff" stroke="#bcd9b9"/>
+  <text x="145" y="400" text-anchor="middle" class="t chip">auth.py</text>
+  <rect x="210" y="378" width="110" height="34" rx="10" fill="#ffffff" stroke="#bcd9b9"/>
+  <text x="265" y="400" text-anchor="middle" class="t chip">recipes.py</text>
+  <rect x="330" y="378" width="110" height="34" rx="10" fill="#ffffff" stroke="#bcd9b9"/>
+  <text x="385" y="400" text-anchor="middle" class="t chip">favorites.py</text>
+  <rect x="450" y="378" width="110" height="34" rx="10" fill="#ffffff" stroke="#bcd9b9"/>
+  <text x="505" y="400" text-anchor="middle" class="t chip">planner.py</text>
+  <rect x="570" y="378" width="110" height="34" rx="10" fill="#ffffff" stroke="#bcd9b9"/>
+  <text x="625" y="400" text-anchor="middle" class="t chip">shopping.py</text>
+  <rect x="690" y="378" width="140" height="34" rx="10" fill="#ffffff" stroke="#bcd9b9"/>
+  <text x="760" y="400" text-anchor="middle" class="t chip">dashboard.py</text>
+
+  <text x="92" y="436" class="t s">login_required decorator · Flask session · Werkzeug password hashing · JSON error handlers (400 / 401 / 404 / 409)</text>
+  <text x="92" y="458" class="t s">Validation: email format, duplicate email, meal slot clash, ownership checks (every query filtered by user_id)</text>
+  <text x="92" y="480" class="t s">Models: models/user.py · recipe.py · favorite.py · meal_plan.py · shopping_list.py</text>
+  <text x="92" y="500" class="t s">Business logic: shopping list generation combines ingredients by name + unit</text>
+
+  <!-- ARROW 2 -->
+  <line x1="460" y1="510" x2="460" y2="552" stroke="#2f7d32" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="472" y="536" class="t lab">SQLAlchemy ORM (db.session · relationships · constraints)</text>
+
+  <!-- SQLITE -->
+  <rect x="70" y="556" width="780" height="152" rx="16" fill="#fffdf5" stroke="#f0dfb8" stroke-width="1.5"/>
+  <text x="92" y="584" class="t h">SQLITE DATABASE  (instance/mealmate.db)</text>
+
+  <rect x="90"  y="598" width="120" height="34" rx="10" fill="#ffffff" stroke="#f0dfb8"/>
+  <text x="150" y="620" text-anchor="middle" class="t chip">users</text>
+  <rect x="220" y="598" width="120" height="34" rx="10" fill="#ffffff" stroke="#f0dfb8"/>
+  <text x="280" y="620" text-anchor="middle" class="t chip">recipes</text>
+  <rect x="350" y="598" width="120" height="34" rx="10" fill="#ffffff" stroke="#f0dfb8"/>
+  <text x="410" y="620" text-anchor="middle" class="t chip">favorites</text>
+  <rect x="480" y="598" width="140" height="34" rx="10" fill="#ffffff" stroke="#f0dfb8"/>
+  <text x="550" y="620" text-anchor="middle" class="t chip">meal_plans</text>
+  <rect x="630" y="598" width="150" height="34" rx="10" fill="#ffffff" stroke="#f0dfb8"/>
+  <text x="705" y="620" text-anchor="middle" class="t chip">shopping_list</text>
+
+  <text x="92" y="658" class="t s">Foreign keys: favorites.user_id → users.id · meal_plans.user_id → users.id · recipe_id → recipes.id</text>
+  <text x="92" y="680" class="t s">Unique rules: favorites(user_id, recipe_id) · meal_plans(user_id, meal_date, meal_type)</text>
+  <text x="92" y="700" class="t s">Tables are created automatically by db.create_all() on the first run</text>
+
+  <!-- SEED -->
+  <rect x="70" y="722" width="780" height="46" rx="12" fill="#ffffff" stroke="#d8e9d6" stroke-dasharray="6 5"/>
+  <text x="460" y="741" text-anchor="middle" class="t s">seed_data.py → 28 sample recipes inserted once, when the recipes table is empty</text>
+  <text x="460" y="759" text-anchor="middle" class="t s">Data flow: click → fetch() → Flask route → SQLAlchemy query → SQLite → JSON → JavaScript renders the page</text>
+</svg>
