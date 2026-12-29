@@ -340,6 +340,22 @@ the built React app, both in one container; the server listens on `$PORT`, which
 
 ---
 
+## 11c. Deploying on Render (one click with the Blueprint)
+
+The repo contains `render.yaml`, so Render can create the web service for you:
+
+1. Create a MySQL database that is reachable from the internet (Railway, Clever Cloud or
+   db4free.net - Render's own free database is PostgreSQL, not MySQL) and run
+   `CREATE DATABASE mealmate CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+2. On render.com: **New + → Blueprint** → pick the `MealMate` repo → **Apply**.
+3. Render asks for `DB_HOST`, `DB_USER`, `DB_PASSWORD` (the values with `sync: false`) - paste them.
+4. After the build (~5 min) Render gives you `https://mealmate-xxxx.onrender.com`.
+
+The service uses the free plan: it sleeps after 15 minutes without traffic and wakes in about a
+minute, and the health check is `/api/health`.
+
+---
+
 ## 12. Testing
 
 ```powershell

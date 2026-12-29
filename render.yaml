@@ -1,0 +1,20 @@
+# Render Blueprint - "New +" -> "Blueprint" -> pick this repo -> Apply
+# The Dockerfile builds the React app + the Spring Boot jar into one container.
+services:
+  - type: web
+    name: mealmate
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        sync: false          # enter your MySQL host in the Render dashboard
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: mealmate
+      - key: DB_USER
+        sync: false          # your MySQL user
+      - key: DB_PASSWORD
+        sync: false          # your MySQL password
